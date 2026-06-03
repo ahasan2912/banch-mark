@@ -69,6 +69,9 @@ export const projectApi = apiSlice.injectEndpoints({
         addDrawingsUploadFile: builder.mutation({
             query: ({ data, projectId }) => ({
                 url: `/projects/${projectId}/drawings/upload`,
+                headers: {
+                    "Content-Type": "application/formdata"
+                },
                 method: "POST",
                 body: data,
                 credentials: "include",

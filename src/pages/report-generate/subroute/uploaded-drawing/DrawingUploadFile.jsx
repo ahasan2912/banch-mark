@@ -42,7 +42,7 @@ const DrawingUploadFile = ({ projectId }) => {
     return (
         <div className="flex items-center justify-between w-full px-6 py-4 bg-[#1e2d4d] rounded-lg shadow-lg border border-slate-700">
             <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-semibold text-white">Drawings</h3>
+                <h3 className="text-xl font-semibold text-white">Upload Drawings</h3>
                 {file && (
                     <p className="mt-2 text-white text-sm">
                         Selected file: <span className="font-medium">{getShortFileName(file.name)}</span>

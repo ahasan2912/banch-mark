@@ -66,6 +66,7 @@ const UploadModal = ({ setIsOpen }) => {
                         <label className="px-4 flex items-center cursor-pointer text-sm font-medium w-full">
                             <input
                                 type="file"
+                                required
                                 className="hidden"
                                 accept=".csv"
                                 onChange={(e) => setFileName(e.target.files[0])}
@@ -80,11 +81,19 @@ const UploadModal = ({ setIsOpen }) => {
                             className="bg-gray-500/80 hover:bg-gray-500 py-2.5 rounded text-sm font-medium transition-colors cursor-pointer">
                             Cancel
                         </button>
-                        <button onClick={handleUploadButton} className="bg-[#22c55e] hover:bg-[#16a34a] text-white px-3 py-3 rounded-md flex items-center justify-center transition-all shadow-sm cursor-pointer text-sm font-semibold gap-1">
+                        <button
+                            onClick={handleUploadButton}
+                            disabled={!fileName || isLoading}
+                            className="bg-[#22c55e] hover:bg-[#16a34a] text-white px-3 py-3 rounded-md
+                                flex items-center justify-center transition-all shadow-sm cursor-pointer
+                                text-sm font-semibold gap-1 disabled:bg-gray-400 disabled:cursor-not-allowed disabled:hover:bg-gray-400">
                             {isLoading ? (
                                 <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                            ) : <FileUp className="font-bold" size={20} />}
-                            {isLoading ? "Upload File.." : "Upload File"}
+                            ) : (
+                                <FileUp className="font-bold" size={20} />
+                            )}
+
+                            {isLoading ? "Upload File..." : "Upload File"}
                         </button>
                     </div>
                 </div>

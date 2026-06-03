@@ -15,6 +15,9 @@ export const surveyApi = apiSlice.injectEndpoints({
         surveyCSVUploaded: builder.mutation({
             query: ({ projectId, targetId, data }) => ({
                 url: `/projects/${projectId}/targets/${targetId}/surveys/upload-csv`,
+                headers: {
+                    "Content-Type": "application/formdata"
+                },
                 method: "POST",
                 body: data,
                 credentials: "include",
@@ -23,7 +26,7 @@ export const surveyApi = apiSlice.injectEndpoints({
         }),
 
         allSurveyList: builder.query({
-            query: ({projectId, targetId}) => ({
+            query: ({ projectId, targetId }) => ({
                 url: `/projects/${projectId}/targets/${targetId}/surveys`,
                 method: "GET",
                 credentials: "include",
