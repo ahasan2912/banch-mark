@@ -55,8 +55,7 @@ const LogIn = () => {
                 style={{
                     background:
                         "radial-gradient(circle at 20% 30%, #1a2332 0%, #0a0c10 100%)",
-                }}
-            >
+                }}>
                 <div className="min-h-screen w-full text-[#CBD5E1] relative overflow-hidden">
                     <div className="absolute -right-100 inset-0 opacity-10 bg-image z-50 -rotate-20 bg-center lg:bg-right bg-cover lg:bg-contain pointer-events-none bg-fixed"></div>
 

@@ -1,10 +1,11 @@
 import { useForm } from "react-hook-form";
 
-const AddCompanyModal = ({ onClose, setCompanyInfo }) => {
+const AddCompanyModal = ({ onClose, setCompanyInfo, setMessage }) => {
   const { register, handleSubmit } = useForm();
 
   const onCompanySubmit = (data) => {
     setCompanyInfo(data);
+    setMessage("");
     onClose();
   };
 

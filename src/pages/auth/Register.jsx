@@ -10,6 +10,7 @@ const Register = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
     const [companyInfo, setCompanyInfo] = useState(null);
+    const [message, setMessage] = useState("");
     const [confirmShowPassword, setConfirmShowPassword] = useState(false);
     const navigate = useNavigate();
     const { register, handleSubmit, watch, formState: { errors } } = useForm();
@@ -20,6 +21,14 @@ const Register = () => {
     }, []);
 
     const onSubmit = async (data) => {
+
+        if (!companyInfo) {
+            setMessage("Company information is required!");
+            return;
+        } else {
+            setMessage("");
+        }
+
         const payload = {
             name: data.name,
             email: data.email,
@@ -67,7 +76,6 @@ const Register = () => {
                                         Register now for a free 30-day trial. No obligation.
                                     </p>
                                 </div>
-
                                 <form
                                     onSubmit={handleSubmit(onSubmit)}
                                     className="space-y-6">
@@ -198,14 +206,20 @@ const Register = () => {
                                         </div>
                                         <button
                                             type="button"
+                                            disabled={registerLoading}
                                             onClick={() => setIsModalOpen(true)}
                                             className="bg-blue-200 text-slate-900 px-6 py-3 sm:py-2 rounded-md font-semibold hover:bg-blue-300 transition w-full sm:w-auto cursor-pointer">
                                             Add Company
                                         </button>
                                     </div>
                                     {errors.terms && (
-                                        <p className="-mt-7 text-sm text-red-500">
+                                        <p className="-mt-7 text-sm text-red-400">
                                             {errors.terms.message}
+                                        </p>
+                                    )}
+                                    {message && (
+                                        <p className="text-sm text-red-400 text-right -mt-3">
+                                            {message}
                                         </p>
                                     )}
                                     <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:pt-2">
@@ -231,7 +245,12 @@ const Register = () => {
                                         </div>
                                     </div>
                                 </form>
-                                {isModalOpen && <AddCompanyModal onClose={() => setIsModalOpen(false)} setCompanyInfo={setCompanyInfo} />}
+                                {isModalOpen && <AddCompanyModal
+                                    onClose={() => setIsModalOpen(false)}
+                                    setCompanyInfo={setCompanyInfo}
+                                    setMessage={setMessage}
+                                />
+                                }
                             </div>
                         </div>
                     </div>
