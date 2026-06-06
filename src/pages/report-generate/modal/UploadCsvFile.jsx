@@ -12,7 +12,7 @@ const UploadModal = ({ setIsOpen }) => {
 
     const handleUploadButton = async () => {
         const formData = new FormData();
-        formData.append("drawings", fileName);
+        formData.append("csvFile", fileName);
 
         const res = await surveyCSVUploaded({
             data: formData,
