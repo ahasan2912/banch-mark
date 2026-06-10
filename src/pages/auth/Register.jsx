@@ -47,7 +47,7 @@ const Register = () => {
             toast.success("Registration successfully!");
             navigate('/otp-verification');
         } else {
-            toast.error("Registration faild!");
+            toast.error(res?.error?.data?.message || "Registration faild!");
         }
     };
 

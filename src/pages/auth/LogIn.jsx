@@ -34,6 +34,7 @@ const LogIn = () => {
             password: data?.password
         }
         const res = await handleLogin(payload);
+
         if (res?.data?.success) {
             toast.success("Log in successfully!");
             if (user?.role === "ADMIN" && isAuthenticate) {
@@ -43,7 +44,7 @@ const LogIn = () => {
                 navigate('/report-generation');
             }
         } else {
-            toast.error("Log in faild!");
+            toast.error(res?.error?.data?.message || "Log in faild!");
         }
     };
     return (
