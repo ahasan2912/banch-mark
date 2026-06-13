@@ -30,7 +30,7 @@ const UserProfileMenu = ({ isShow: isOpen, setIsShow: setIsOpen }) => {
                             Sign In
                         </a>
 
-                        <a href="#signup" className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+                        <a href="#Sign Up" className="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
                             Sign Up
                         </a>
 

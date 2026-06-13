@@ -13,13 +13,13 @@ const Registration = () => {
             <div className="max-w-2xl w-full text-[#1e293b]">
                 <h1 className="text-4xl font-bold mb-6 text-[#1e3a8a]">Registration</h1>
                 <p className="text-lg mb-6 leading-relaxed">
-                    Follow these steps to register in the system. This guide will take you through
+                    Follow these steps to Sign up in the system. This guide will take you through
                     the necessary steps to create an account.
                 </p>
                 <div className="space-y-6">
                     <div className="flex gap-4">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
-                        <p className="text-lg">Click "Register for an account".</p>
+                        <p className="text-lg">Click "Sign up for an account".</p>
                     </div>
                     <div className="flex gap-4">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
@@ -41,7 +41,7 @@ const Registration = () => {
                                 </li>
                                 <li className="flex items-center gap-3">
                                     <span className="w-2 h-2 bg-black rounded-full block"></span>
-                                    <span className="text-lg">Click the "Register" button to create your account.</span>
+                                    <span className="text-lg">Click the "Sign up" button to create your account.</span>
                                 </li>
                             </ul>
                         </div>
@@ -56,7 +56,7 @@ const Registration = () => {
                     {/* Step 4 */}
                     <div className="flex gap-4">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
-                        <p className="text-lg">Click the "Register" button to create your account.</p>
+                        <p className="text-lg">Click the "Sign Up" button to create your account.</p>
                     </div>
 
                 </div>

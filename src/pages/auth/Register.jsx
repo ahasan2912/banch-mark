@@ -205,7 +205,7 @@ const Register = () => {
                                                 className="w-4 h-4 rounded border-slate-600 bg-slate-800"
                                             />
                                             <label htmlFor="terms" className="text-slate-300">
-                                                I agree to <Link to='/terms-condition' className="text-blue-400 cursor-pointer underline">terms</Link> of service
+                                                I agree to <Link to='/terms-condition' className="text-blue-400 cursor-pointer underline">Terms & Conditions</Link> of service
                                             </label>
                                         </div>
                                         <button
