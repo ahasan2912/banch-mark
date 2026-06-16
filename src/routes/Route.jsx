@@ -143,11 +143,11 @@ const router = createBrowserRouter([
                 element: <Suspense fallback={<LoadingSpiner />}><HelpSupport /></Suspense>,
             },
             {
-                path: "/success",
+                path: "/report-payment/success",
                 element: <Suspense fallback={<LoadingSpiner />}><Success /></Suspense>,
             },
             {
-                path: "/cancel",
+                path: "/report-payment/success",
                 element: <Suspense fallback={<LoadingSpiner />}><Cancel /></Suspense>,
             },
             {

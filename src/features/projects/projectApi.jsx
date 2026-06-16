@@ -14,7 +14,7 @@ export const projectApi = apiSlice.injectEndpoints({
 
         allProjectsList: builder.query({
             query: () => ({
-                url: "projects?page=1&limit=10",
+                url: "/projects?page=1&limit=20",
                 method: "GET",
                 credentials: "include",
             }),
