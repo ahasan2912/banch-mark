@@ -60,8 +60,7 @@ const Register = () => {
                 style={{
                     background:
                         "radial-gradient(circle at 20% 30%, #1a2332 0%, #0a0c10 100%)",
-                }}
-            >
+                }}>
                 <div className="min-h-screen w-full text-[#CBD5E1] relative overflow-hidden">
                     <div className="absolute -right-100 inset-0 opacity-10 bg-image z-50 -rotate-20 bg-center lg:bg-right bg-cover lg:bg-contain pointer-events-none bg-fixed"></div>
                     <div className="max-w-7xl mx-auto px-4 pb-20 pt-24 sm:pt-20">
@@ -73,7 +72,7 @@ const Register = () => {
                                     </h1>
 
                                     <p className="text-[#CBD5E1] text-base sm:text-lg">
-                                        Register now for a free 30-day trial. No obligation.
+                                        Register now for a free 7-day trial. No obligation.
                                     </p>
                                 </div>
                                 <form
@@ -129,7 +128,7 @@ const Register = () => {
                                                 required: "Password is required",
                                                 minLength: {
                                                     value: 8,
-                                                    message: "Password must be at least 8 characters long",
+                                                    message: "Password must be at least 8 characters",
                                                 },
                                             })}
                                             type={showPassword ? "text" : "password"}
@@ -170,7 +169,7 @@ const Register = () => {
                                                     "Passwords do not match",
                                             })}
                                             type={confirmShowPassword ? "text" : "password"}
-                                            placeholder="Confirm your new password"
+                                            placeholder="Confirm password"
                                             className="block w-full pl-12 pr-12 py-4 bg-transparent border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                                         />
                                         <button
@@ -251,6 +250,7 @@ const Register = () => {
                                 </form>
                                 {isModalOpen && <AddCompanyModal
                                     onClose={() => setIsModalOpen(false)}
+                                    companyInfo={companyInfo}
                                     setCompanyInfo={setCompanyInfo}
                                     setMessage={setMessage}
                                 />

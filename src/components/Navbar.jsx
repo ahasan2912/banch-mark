@@ -7,6 +7,9 @@ import { userLoggedOut } from '../features/auth/authSlice';
 import Cookies from "js-cookie";
 import { toast } from 'react-toastify';
 import useAuth from '../hooks/useAuth';
+import { persistor } from '../app/store';
+import apiSlice from '../features/api/apiSlice';
+
 const Navbar = () => {
 
     const dispatch = useDispatch();
@@ -17,6 +20,7 @@ const Navbar = () => {
 
     const hanldeLogOut = async () => {
         dispatch(userLoggedOut());
+        dispatch(apiSlice.util.resetApiState());
 
         Cookies.remove("accessToken", {
             secure: false,
@@ -24,6 +28,8 @@ const Navbar = () => {
             path: "/",
         });
 
+        await persistor.flush();
+        await persistor.purge();
         toast.success("Logout successfully");
         navigate('/');
     }

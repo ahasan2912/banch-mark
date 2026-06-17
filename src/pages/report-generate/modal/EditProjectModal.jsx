@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useEffect } from "react";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useEditSingleProjectMutation, useSingleProjectQuery } from "../../../features/projects/projectApi";
 import EditProjectModalSkeleton from "../../../components/laoding-skeleton/EditProjectModalSkeleton";
 import { toast } from "react-toastify";
@@ -100,7 +100,21 @@ const EditProjectModal = ({ setIsModalOpen, projectId }) => {
                         </div>
 
                         <div>
-                            <input {...register("frequency", { required: "Field required" })} placeholder="Frequency" className={inputBase} />
+                            <div className="relative">
+                                <select
+                                    {...register("frequency", { required: "Field required" })}
+                                    className={`${inputBase} appearance-none pr-10 cursor-pointer`}
+                                >
+                                    <option value="" disabled>Frequency</option>
+                                    <option value="Daily">Daily</option>
+                                    <option value="Weekly">Weekly</option>
+                                    <option value="Monthly">Monthly</option>
+                                </select>
+                                <ChevronDown
+                                    size={18}
+                                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+                                />
+                            </div>
                             {errors.frequency && <span className="text-red-500 text-xs">{errors.frequency.message}</span>}
                         </div>
 

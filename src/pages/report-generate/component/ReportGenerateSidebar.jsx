@@ -44,7 +44,7 @@ const ReportGenerateSidebar = () => {
                     </NavLink>
                 </div> */}
                 <div className="bg-[#4473BA] hover:bg-[#5e91df] rounded-md text-white cursor-pointer">
-                    <button className="block w-full px-4 py-2.5 rounded-md font-semibold text-base transition-all duration-200 mb-2 cursor-pointer">Request New Reports</button>
+                    <NavLink to="request-report" className="block w-full px-4 py-2.5 rounded-md font-semibold text-base transition-all duration-200 mb-2 cursor-pointer">Request New Reports</NavLink>
                 </div>
             </nav>
         </div>

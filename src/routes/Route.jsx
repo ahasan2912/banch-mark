@@ -39,6 +39,8 @@ const ViewSurvey = React.lazy(() => import("../pages/report-generate/subroute/Vi
 const UploadDrawings = React.lazy(() => import("../pages/report-generate/subroute/uploaded-drawing/UploadDrawings"));
 const ArchiveProject = React.lazy(() => import("../pages/report-generate/subroute/ArchiveProject"));
 const ViewReport = React.lazy(() => import("../pages/report-generate/subroute/ViewReport"));
+const RequestNewReport = React.lazy(() => import("../pages/report-generate/subroute/request-new-report/RequestNewReport"));
+const SelectedProject = React.lazy(() => import("../pages/report-generate/subroute/request-new-report/SelectedProject"));
 const ReinstateProject = React.lazy(() => import("../pages/report-generate/subroute/ReinstateProject"));
 const SelectProject = React.lazy(() => import("../pages/report-generate/subroute/SelectProject"));
 const ViewEvent = React.lazy(() => import("../pages/report-generate/subroute/view-event/ViewEvent"));
@@ -213,6 +215,14 @@ const router = createBrowserRouter([
                     {
                         path: "view-report",
                         element: <Suspense fallback={<LoadingSpiner />}><ViewReport /></Suspense>
+                    },
+                    {
+                        path: "request-report",
+                        element: <Suspense fallback={<LoadingSpiner />}><RequestNewReport /></Suspense>
+                    },
+                    {
+                        path: "order-place",
+                        element: <Suspense fallback={<LoadingSpiner />}><SelectedProject/></Suspense>
                     },
                     {
                         path: "reinstate-project",

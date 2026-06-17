@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { userLoggedOut } from '../../features/auth/authSlice';
 import { toast } from 'react-toastify';
 import Cookies from "js-cookie";
+import { persistor } from '../../app/store';
+import apiSlice from '../../features/api/apiSlice';
 
 
 const Sidebar = ({ isOpen, setIsOpen }) => {
@@ -12,17 +14,20 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
     const navigate = useNavigate();
     const { user } = useSelector((state) => state?.auth);
 
-    const logOut = () => {
-       dispatch(userLoggedOut());
-       
-               Cookies.remove("accessToken", {
-                   secure: false,
-                   sameSite: "Strict",
-                   path: "/",
-               });
-       
-               toast.success("Logout successfully");
-               navigate('/');
+    const logOut = async () => {
+        dispatch(userLoggedOut());
+        dispatch(apiSlice.util.resetApiState());
+
+        Cookies.remove("accessToken", {
+            secure: false,
+            sameSite: "Strict",
+            path: "/",
+        });
+
+        await persistor.flush();
+        await persistor.purge();
+        toast.success("Logout successfully");
+        navigate('/');
     }
     return (
         <>

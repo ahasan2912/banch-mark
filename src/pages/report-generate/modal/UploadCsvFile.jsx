@@ -21,6 +21,7 @@ const UploadModal = ({ setIsOpen }) => {
         });
         if (res?.data?.success) {
             toast.success("Survey file uploaded successfully!");
+            setIsOpen(false);
         } else {
             toast.error(res?.data?.message || "Survey file uploaded failed!");
         };
