@@ -38,11 +38,10 @@ const ReportGenerationHome = React.lazy(() => import("../pages/report-generate/c
 const ViewSurvey = React.lazy(() => import("../pages/report-generate/subroute/ViewSurvey"));
 const UploadDrawings = React.lazy(() => import("../pages/report-generate/subroute/uploaded-drawing/UploadDrawings"));
 const ArchiveProject = React.lazy(() => import("../pages/report-generate/subroute/ArchiveProject"));
-const ViewReport = React.lazy(() => import("../pages/report-generate/subroute/ViewReport"));
+const ViewReport = React.lazy(() => import("../pages/report-generate/subroute/view-report/ViewReport"));
 const RequestNewReport = React.lazy(() => import("../pages/report-generate/subroute/request-new-report/RequestNewReport"));
 const SelectedProject = React.lazy(() => import("../pages/report-generate/subroute/request-new-report/SelectedProject"));
 const ReinstateProject = React.lazy(() => import("../pages/report-generate/subroute/ReinstateProject"));
-const SelectProject = React.lazy(() => import("../pages/report-generate/subroute/SelectProject"));
 const ViewEvent = React.lazy(() => import("../pages/report-generate/subroute/view-event/ViewEvent"));
 const AdditionalInfo = React.lazy(() => import("../pages/report-generate/subroute/additional-info/AdditionalInfo"));
 const Dashboard = React.lazy(() => import("../pages/dashboard/home/Dashboard"));
@@ -207,10 +206,6 @@ const router = createBrowserRouter([
                     {
                         path: "archive-project",
                         element: <Suspense fallback={<LoadingSpiner />}><ArchiveProject /></Suspense>
-                    },
-                    {
-                        path: "select-project",
-                        element: <Suspense fallback={<LoadingSpiner />}><SelectProject /></Suspense>
                     },
                     {
                         path: "view-report",

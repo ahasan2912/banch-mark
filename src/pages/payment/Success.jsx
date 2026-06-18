@@ -60,7 +60,7 @@ const Success = () => {
 
                             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
                                 <Link
-                                    to="/report-generation"
+                                    to="/report-generation/view-report"
                                     className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-[#B7D8FF]/90 px-6 py-3 font-bold text-[#1A3155] transition-all duration-300 hover:bg-[#B7D8FF]/70"
                                 >
                                     <FileText className="h-5 w-5" />

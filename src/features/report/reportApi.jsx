@@ -1,18 +1,18 @@
 import apiSlice from "../api/apiSlice";
 
-export const viewReportApi = apiSlice.injectEndpoints({
+export const reportApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({
-        allReportList: builder.query({
-            query: (projectId) => ({
-                url: `/projects/:${projectId}/report/view`,
-                method: "GET",
+        reportsList: builder.query({
+            query: () => ({
+                url: '/payments/reports',
+                method: 'GET',
                 credentials: "include",
-            }),
-            providesTags: ["Reports"]
+            })
         }),
     }),
 });
 
 export const {
-    useAllReportListQuery
-} = viewReportApi;
+    useReportsListQuery,
+
+} = reportApi;
