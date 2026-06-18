@@ -5,8 +5,10 @@ import { useEffect } from "react";
 
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useSendMessageMutation } from "../../features/contract/contractApi";
 
 const ContactUs = () => {
+    const [sendMessage, { isLoading }] = useSendMessageMutation();
     useEffect(() => {
         window.scrollTo(0, 0);
 
@@ -22,8 +24,15 @@ const ContactUs = () => {
 
     const { register, handleSubmit, formState: { errors } } = useForm();
 
-    const onSubmit = (data) => {
-        console.log("Form Data:", data);
+    const onSubmit = async (data) => {
+        const payload = {
+            name: data.namefullName,
+            email: data.email,
+            phone: data.phone,
+            message: data.message
+        }
+        // sendMessage();
+        console.log(payload);
     };
 
     return (
@@ -111,14 +120,18 @@ const ContactUs = () => {
                                         </p>
                                     )}
                                 </div>
-
                                 <button
                                     data-aos="fade-up"
                                     data-aos-delay="400"
                                     type="submit"
-                                    className="w-full md:w-auto px-10 py-3 bg-[#bfdbfe] text-[#1e293b] font-bold rounded-lg hover:bg-blue-200 transition-colors cursor-pointer"
+                                    disabled={isLoading}
+                                    className="w-full md:w-auto px-10 py-3 bg-[#bfdbfe] text-[#1e293b] font-bold rounded-lg hover:bg-blue-200 transition-colors cursor-pointer flex items-center justify-center gap-2"
                                 >
-                                    Send Message
+                                    {isLoading && (
+                                        <span className="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin"></span>
+                                    )}
+
+                                    {isLoading ? "Sending..." : "Send Message"}
                                 </button>
                             </form>
                         </div>
@@ -158,8 +171,6 @@ const ContactUs = () => {
                             </div>
 
                             <div
-                                data-aos="fade-up"
-                                data-aos-delay="400"
                                 className="flex items-center gap-4 bg-[#1e293b]/30 p-4 rounded-xl border border-slate-800"
                             >
                                 <div className="p-3 bg-slate-800 rounded-lg text-blue-300">

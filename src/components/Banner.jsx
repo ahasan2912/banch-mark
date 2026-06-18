@@ -28,15 +28,15 @@ const Banner = () => {
                     <div className="mt-10 flex flex-col sm:flex-row gap-4">
                         <div className="mt-10 flex flex-col sm:flex-row gap-4">
                         <Link to='/report-generation' className="bg-[#1A3155]/80 backdrop-blur-md 
-                            px-6 py-3 rounded-lg font-semibold 
+                            px-6 py-3 rounded-md font-semibold 
                             border border-white/20 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                             Request Demo
                         </Link>
-                        <Link to='/' className="bg-[#B7D8FF]/90 text-[#1A3155] 
-                            px-6 py-3 rounded-lg font-bold 
+                        <Link to='/report-generation/view-report' className="bg-[#B7D8FF]/90 text-[#1A3155] 
+                            px-6 py-3 rounded-md font-bold 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
-                            View Sample Reports
+                            View Reports
                         </Link>
                     </div>
                         {/* {

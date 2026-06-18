@@ -1,4 +1,4 @@
-import { Banknote, FolderOpen, LayoutDashboard, LogOut, PanelsTopLeft, Settings, Users, X } from 'lucide-react';
+import { Banknote, FolderOpen, LayoutDashboard, LogOut, MessagesSquare, PanelsTopLeft, Settings, Users, X } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { images } from '../../assets/image';
 import { useDispatch, useSelector } from 'react-redux';
@@ -68,6 +68,10 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
                             <NavLink to='revenue' className={({ isActive }) => `flex items-center gap-1 w-full py-3 transition-all duration-300 text-base ${isActive ? 'bg-[#4473BA]/20 text-[#90B5EE] border border-[#90B5EE] font-semibold py-2 pl-5 rounded-md' : 'text-white'}`}>
                                 <Banknote size={24} />
                                 <span>Revenue</span>
+                            </NavLink>
+                            <NavLink to='help-support' className={({ isActive }) => `flex items-center gap-1 w-full py-3 transition-all duration-300 text-base ${isActive ? 'bg-[#4473BA]/20 text-[#90B5EE] border border-[#90B5EE] font-semibold py-2 pl-5 rounded-md' : 'text-white'}`}>
+                                <MessagesSquare size={23}/>
+                                <span>Help&Support</span>
                             </NavLink>
                             <NavLink to='setting' className={({ isActive }) => `flex items-center gap-1 w-full py-3 transition-all duration-300 text-base ${isActive ? 'bg-[#4473BA]/20 text-[#90B5EE] border border-[#90B5EE] font-semibold py-2 pl-5 rounded-md' : 'text-white'}`}>
                                 <Settings size={20} />

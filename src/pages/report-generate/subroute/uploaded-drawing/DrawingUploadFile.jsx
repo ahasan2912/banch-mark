@@ -26,6 +26,10 @@ const DrawingUploadFile = ({ projectId }) => {
     };
 
     const handleImageUpload = async () => {
+        if (!file) {
+            return;
+        }
+
         const formData = new FormData();
         formData.append("drawings", file);
 
@@ -45,7 +49,7 @@ const DrawingUploadFile = ({ projectId }) => {
                 <h3 className="text-xl font-semibold text-white">Upload Drawings</h3>
                 {file && (
                     <p className="mt-2 text-white text-sm">
-                        Selected file: <span className="font-medium">{getShortFileName(file.name)}</span>
+                        Selected file: <span className="font-medium text-green-300">{getShortFileName(file.name.slice(0, 20))}</span>
                     </p>
                 )}
             </div>
@@ -61,8 +65,8 @@ const DrawingUploadFile = ({ projectId }) => {
                 </label>
                 <button
                     onClick={handleImageUpload}
-                    disabled={isLoading}
-                    className="bg-[#22c55e] hover:bg-[#16a34a] text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm cursor-pointer text-sm font-semibold gap-1">
+                    disabled={!file || isLoading}
+                    className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-slate-500 disabled:text-slate-300 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm cursor-pointer disabled:cursor-not-allowed disabled:shadow-none text-sm font-semibold gap-1">
                     {isLoading ? (
                         <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                     ) : <FileUp className="font-bold" size={20} />}

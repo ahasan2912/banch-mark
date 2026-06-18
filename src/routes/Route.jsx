@@ -49,6 +49,7 @@ const Users = React.lazy(() => import("../pages/dashboard/users/Users"));
 const Projects = React.lazy(() => import("../pages/dashboard/projects/Projects"));
 const Reports = React.lazy(() => import("../pages/dashboard/reports/Reports"));
 const Revenue = React.lazy(() => import("../pages/dashboard/revenue/Revenue"));
+const HelpAndSupport = React.lazy(() => import("../pages/dashboard/help-support/HelpSupport"));
 const Settings = React.lazy(() => import("../pages/dashboard/setting/Settings"));
 const OtpVerification = React.lazy(() => import("../pages/auth/OtpVerification"));
 const ForgotPasswordOTP = React.lazy(() => import("../pages/auth/ForgotPasswordOTP"));
@@ -250,6 +251,10 @@ const router = createBrowserRouter([
             {
                 path: 'revenue',
                 element: <Suspense fallback={<LoadingSpiner />}><Revenue /></Suspense>
+            },
+            {
+                path: 'help-support',
+                element: <Suspense fallback={<LoadingSpiner />}><HelpAndSupport /></Suspense>
             },
             {
                 path: 'setting',

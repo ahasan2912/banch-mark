@@ -28,12 +28,12 @@ const UserTable = ({ users = [], statusChangeUser, isStatusChanging }) => {
             <table className="w-full text-left border-separate border-spacing-y-2">
                 <thead>
                     <tr className="text-slate-400 text-sm uppercase tracking-wider">
-                        <th className="px-6 py-4 font-medium">User</th>
-                        <th className="px-6 py-4 font-medium">Status</th>
-                        <th className="px-6 py-4 font-medium">Last Active</th>
-                        <th className="px-6 py-4 font-medium text-center">Projects</th>
-                        <th className="px-6 py-4 font-medium text-center">Reports</th>
-                        <th className="px-6 py-4 font-medium text-right">Actions</th>
+                        <th className="px-6 py-4 font-semibold text-white">User</th>
+                        <th className="px-6 py-4 font-medium text-white">Status</th>
+                        <th className="px-6 py-4 font-medium text-white">Last Active</th>
+                        <th className="px-6 py-4 font-medium text-white text-center">Projects</th>
+                        <th className="px-6 py-4 font-medium text-white text-center">Reports</th>
+                        <th className="px-6 py-4 font-medium text-white text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
