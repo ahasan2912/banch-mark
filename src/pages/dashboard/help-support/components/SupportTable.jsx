@@ -29,12 +29,12 @@ const SupportTable = ({ search = '', status = 'ALL', currentPage, setCurrentPage
     const [openMessageId, setOpenMessageId] = useState(null);
     const [resolvedMessageIds, setResolvedMessageIds] = useState([]);
     const limit = 8;
-    const { data: messages, isLoading } = useAllMessagesQuery({
+    const { data: messages, isLoading, refetch } = useAllMessagesQuery({
         page: currentPage,
         limit
     });
 
-    const { currentData: singleMessage, isFetching: singleMsgLoading, refetch } = useSingleMessageQuery(messageId, {
+    const { currentData: singleMessage, isFetching: singleMsgLoading } = useSingleMessageQuery(messageId, {
         skip: !messageId,
     });
     const [replyMessage, { isLoading: replyLoading }] = useReplyMessageMutation();
@@ -43,10 +43,6 @@ const SupportTable = ({ search = '', status = 'ALL', currentPage, setCurrentPage
     if (isLoading) {
         return <HelpAndSupport />;
     }
-
-    // console.log(messages?.data?.data);
-    // console.log(messages?.data?.meta?.page);
-    // console.log(messages?.data?.meta?.limit);
 
     const formatDate = (dateString) => {
         const date = new Date(dateString);
@@ -154,7 +150,7 @@ const SupportTable = ({ search = '', status = 'ALL', currentPage, setCurrentPage
 
                                 return <tr key={message?.id} className="bg-[#1e293b]/50 hover:bg-[#1e293b] transition-colors">
                                 <td className="px-6 py-4 text-sm rounded-l-lg text-[#eee8e8]">
-                                    {message?.username || message?.name || 'Ahasan Habib'}
+                                    {message?.name}
                                 </td>
                                 <td className="px-6 py-4 text-sm text-[#eee8e8]">
                                     {message?.email}
