@@ -3,6 +3,7 @@ import TitleSection from '../components/TitleSection';
 import SupportTable from './components/SupportTable';
 
 const HelpSupport = () => {
+    
     return (
         <div>
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -12,7 +13,7 @@ const HelpSupport = () => {
                 />
             </div>
             <div className='my-8 '>
-                <SupportTable/>
+                <SupportTable />
             </div>
         </div>
     );

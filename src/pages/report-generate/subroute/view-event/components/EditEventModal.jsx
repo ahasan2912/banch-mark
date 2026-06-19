@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { Calendar, X } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -7,21 +7,24 @@ import { useEventEditMutation } from '../../../../../features/event/eventApi';
 const formatInputDate = (date) => {
   if (!date) return '';
 
-  if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) return date;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) {
+    const [day, month, year] = date.split('/');
+    return `${year}-${month}-${day}`;
+  }
 
   const parsedDate = new Date(date);
 
   if (Number.isNaN(parsedDate.getTime())) return '';
 
-  return new Intl.DateTimeFormat('en-GB', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  }).format(parsedDate);
+  return parsedDate.toISOString().split('T')[0];
 };
 
 const EditEventModal = ({ isOpen, onClose, eventToEdit, projectId }) => {
   const { register, handleSubmit, reset, formState: { errors } } = useForm();
+  const dateInputRef = useRef(null);
+  const dateRegister = register('date', { required: 'Date is required' });
   const [eventEdit, { isLoading }] = useEventEditMutation();
 
   useEffect(() => {
@@ -79,11 +82,23 @@ const EditEventModal = ({ isOpen, onClose, eventToEdit, projectId }) => {
             <label className="text-sm text-slate-300 font-medium">Event Date</label>
             <div className="relative">
               <input
-                {...register('date', { required: 'Date is required' })}
-                placeholder="dd/mm/yyyy"
-                className="w-full bg-[#243146] border border-blue-400/30 rounded-md p-2.5 text-sm text-white focus:outline-none focus:border-blue-400 transition-colors"
+                {...dateRegister}
+                ref={(element) => {
+                  dateRegister.ref(element);
+                  dateInputRef.current = element;
+                }}
+                type="date"
+                onClick={(e) => e.currentTarget.showPicker?.()}
+                className="w-full bg-[#243146] border border-blue-400/30 rounded-md p-2.5 pr-11 text-sm text-white focus:outline-none focus:border-blue-400 transition-colors [&::-webkit-calendar-picker-indicator]:opacity-0"
               />
-              <Calendar className="absolute right-3 top-2.5 text-slate-400 pointer-events-none" size={18} />
+              <button
+                type="button"
+                onClick={() => dateInputRef.current?.showPicker?.()}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-200 transition-colors cursor-pointer"
+                aria-label="Open event date calendar"
+              >
+                <Calendar size={18} />
+              </button>
             </div>
             {errors.date && <p className="text-red-400 text-xs mt-1">{errors.date.message}</p>}
           </div>

@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useSendMessageMutation } from "../../features/contract/contractApi";
+import { toast } from "react-toastify";
 
 const ContactUs = () => {
     const [sendMessage, { isLoading }] = useSendMessageMutation();
@@ -26,13 +27,18 @@ const ContactUs = () => {
 
     const onSubmit = async (data) => {
         const payload = {
-            name: data.namefullName,
+            name: data.fullName,
             email: data.email,
             phone: data.phone,
             message: data.message
         }
-        // sendMessage();
-        console.log(payload);
+        console.table(payload);
+        const res = await sendMessage(payload);
+        if (res?.data?.success) {
+            toast.success('Message send successfully!')
+        } else {
+            toast.error(res?.data?.message || "Failed to send message!");
+        }
     };
 
     return (

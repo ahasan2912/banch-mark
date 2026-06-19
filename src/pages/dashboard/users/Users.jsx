@@ -7,6 +7,7 @@ import Pagination from "./components/Pagination";
 import Stats from "./components/Stats";
 import UserTable from "./components/UserTable";
 import { buildUserStats, STATUS_FILTERS } from "./utils";
+import UsersTableSkeleton from "../../../components/laoding-skeleton/UsersTableSkeleton ";
 
 const Users = () => {
     const [search, setSearch] = useState("");
@@ -132,14 +133,6 @@ const Users = () => {
         </div>
     );
 };
-
-const UsersTableSkeleton = () => (
-    <div className="space-y-2 animate-pulse">
-        {[...Array(8)].map((_, index) => (
-            <div key={index} className="h-20 rounded-lg bg-[#1e293b]/60 border border-slate-800" />
-        ))}
-    </div>
-);
 
 const EmptyState = ({ message, tone = "default" }) => (
     <div className={`mt-6 rounded-xl border p-8 text-center ${

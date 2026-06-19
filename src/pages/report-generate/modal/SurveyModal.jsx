@@ -7,11 +7,8 @@ import { toast } from 'react-toastify';
 
 const formatInputDate = (date) => {
   if (!date) return '';
-
   const parsedDate = new Date(date);
-
   if (Number.isNaN(parsedDate.getTime())) return '';
-
   return parsedDate.toISOString().slice(0, 10);
 };
 

@@ -65,7 +65,7 @@ const EventModal = ({ isOpen, onClose }) => {
                 }}
                 type="date"
                 onClick={(e) => e.currentTarget.showPicker?.()}
-                className="w-full bg-[#243146] border border-blue-400/30 rounded-md p-2.5 pr-11 text-sm text-white focus:outline-none focus:border-blue-400 transition-colors scheme-dark [&::-webkit-calendar-picker-indicator]:opacity-0"
+                className="w-full bg-[#243146] border border-blue-400/30 rounded-md p-2.5 pr-11 text-sm text-white focus:outline-none focus:border-blue-400 transition-colors [&::-webkit-calendar-picker-indicator]:opacity-0"
               />
               <button
                 type="button"
