@@ -5,7 +5,7 @@ const HelpAndSupport = () => {
     <div className="w-full text-white rounded-lg overflow-hidden">
       {/* Table Header */}
       <div className="grid grid-cols-[2.2fr_1fr_1.4fr_1fr_1fr_0.4fr] py-3 text-sm font-semibold uppercase text-white">
-        <div className="px-6 py-4 font-semibold text-white">Name</div>
+        <div className="px-6 py-4 font-semibold text-white">User</div>
         <div className="py-4 font-medium text-white">Email</div>
         <div className="py-4 font-medium text-white">Message</div>
         <div className="text-center py-4 font-medium text-white">Date</div>

@@ -13,7 +13,7 @@ const Users = () => {
     const [search, setSearch] = useState("");
     const [status, setStatus] = useState("ALL");
     const [currentPage, setCurrentPage] = useState(1);
-    const limit = 10;
+    const limit = 8;
     const [statusChangeUserMutation, { isLoading: isStatusChanging }] = useStatusChangeUserMutation();
     const { data: allUsers, isLoading, isFetching, isError } = useGetAllUserDataQuery({
         page: currentPage,
@@ -145,3 +145,5 @@ const EmptyState = ({ message, tone = "default" }) => (
 );
 
 export default Users;
+
+

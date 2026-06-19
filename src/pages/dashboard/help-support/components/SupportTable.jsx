@@ -5,6 +5,7 @@ import HelpAndSupport from '../../../../components/laoding-skeleton/HelpAndSuppo
 import MessageModal from './MessageModal';
 import ReplyMessageModal from './ReplyMessageModal';
 import { toast } from 'react-toastify';
+import Pagination from './Pagination';
 
 const getStatusClass = (status) => {
     switch (status) {
@@ -19,7 +20,7 @@ const getStatusClass = (status) => {
     }
 };
 
-const SupportTable = () => {
+const SupportTable = ({ search = '', status = 'ALL', currentPage, setCurrentPage }) => {
     const [messageId, setMessageId] = useState();
     const [selectedMessage, setSelectedMessage] = useState(null);
     const [isMessageModalOpen, setIsMessageModalOpen] = useState(false);
@@ -27,9 +28,10 @@ const SupportTable = () => {
     const [isReplyModalOpen, setIsReplyModalOpen] = useState(false);
     const [openMessageId, setOpenMessageId] = useState(null);
     const [resolvedMessageIds, setResolvedMessageIds] = useState([]);
+    const limit = 8;
     const { data: messages, isLoading } = useAllMessagesQuery({
-        page: 1,
-        limit: 50
+        page: currentPage,
+        limit
     });
 
     const { currentData: singleMessage, isFetching: singleMsgLoading, refetch } = useSingleMessageQuery(messageId, {
@@ -109,6 +111,27 @@ const SupportTable = () => {
         }
     };
 
+    const meta = messages?.data?.meta || {};
+    const messagesList = messages?.data?.data || [];
+    const apiCurrentPage = meta.page || currentPage;
+    const totalPages = meta.totalPage || meta.totalPages || Math.ceil((meta.total || messagesList.length) / (meta.limit || limit)) || 1;
+    const normalizedSearch = search.trim().toLowerCase();
+    const filteredMessages = messagesList.filter((message) => {
+        const currentStatus = resolvedMessageIds.includes(message?.id) ? 'RESOLVED' : message?.status;
+        const searchableText = [
+            message?.username,
+            message?.name,
+            message?.email,
+            message?.message,
+            currentStatus,
+        ].filter(Boolean).join(' ').toLowerCase();
+
+        const matchesStatus = status === 'ALL' || currentStatus === status;
+        const matchesSearch = !normalizedSearch || searchableText.includes(normalizedSearch);
+
+        return matchesStatus && matchesSearch;
+    });
+
     return (
         <>
             <div className="overflow-x-auto">
@@ -124,9 +147,10 @@ const SupportTable = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        {
-                            messages?.data?.data?.map(message => {
+                        {filteredMessages.length > 0 ? (
+                            filteredMessages.map(message => {
                                 const isResolved = message?.status === 'RESOLVED' || resolvedMessageIds.includes(message?.id);
+                                const currentStatus = isResolved ? 'RESOLVED' : message?.status;
 
                                 return <tr key={message?.id} className="bg-[#1e293b]/50 hover:bg-[#1e293b] transition-colors">
                                 <td className="px-6 py-4 text-sm rounded-l-lg text-[#eee8e8]">
@@ -136,15 +160,15 @@ const SupportTable = () => {
                                     {message?.email}
                                 </td>
                                 <td onClick={() => handleMessageOPen(message)} className="px-6 py-4 text-sm text-[#eee8e8] flex items-center gap-1 cursor-pointer">
-                                    {message?.message.slice(0, 30)}
+                                    {message?.message?.slice(0, 30)}
                                     <span><EyeClosed size={18} /></span>
                                 </td>
                                 <td className="px-6 py-4 text-sm text-[#eee8e8]">
                                     {formatDate(message?.updatedAt)}
                                 </td>
                                 <td className="px-6 py-4 text-sm">
-                                    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${getStatusClass(message?.status)}`}>
-                                        {isResolved ? 'RESOLVED' : message?.status}
+                                    <span className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${getStatusClass(currentStatus)}`}>
+                                        {currentStatus}
                                     </span>
                                 </td>
                                 <td className="px-6 py-4 text-sm text-right text-[#eee8e8] rounded-r-lg relative">
@@ -189,10 +213,22 @@ const SupportTable = () => {
                                 </td>
                             </tr>;
                             })
-                        }
+                        ) : (
+                            <tr>
+                                <td colSpan={6} className="rounded-lg bg-[#1e293b]/40 px-6 py-10 text-center text-sm text-slate-400">
+                                    No support messages found.
+                                </td>
+                            </tr>
+                        )}
                     </tbody>
                 </table>
             </div>
+
+            <Pagination
+                currentPage={apiCurrentPage}
+                setCurrentPage={setCurrentPage}
+                totalPages={totalPages}
+            />
 
             <MessageModal
                 isOpen={isMessageModalOpen}
