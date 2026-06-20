@@ -56,7 +56,7 @@ const DrawingUploadFile = ({ projectId }) => {
             <div className="flex items-center gap-2">
                 <label className="bg-[#2f4672] hover:bg-[#294b88] text-white px-3 py-3 rounded-md flex items-center gap-2 transition-all shadow-sm cursor-pointer">
                     <FileText size={20} />
-                    <span className="text-sm font-semibold">choice File</span>
+                    <span className="text-sm font-semibold">Choose File</span>
                     <input
                         type="file"
                         className="hidden"

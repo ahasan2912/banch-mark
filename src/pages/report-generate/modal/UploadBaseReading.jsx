@@ -70,7 +70,7 @@ const UploadBaseReading = () => {
                         : "cursor-pointer hover:bg-[#294b88]"
                 } flex items-center gap-2 text-sm font-semibold`}>
                     <FileText size={20} />
-                    choice File
+                    Choose File
                     <input
                         ref={baseReadingCsvInputRef}
                         type="file"

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useAllSectionListQuery, useDeleteSingleSectionMutation } from '../../../features/section/sectionApi';
 import ReportGenerationHomeSkeleton from '../../../components/laoding-skeleton/ReportGenerationHomeSkeleton';
 import CreateSectionModal from '../modal/CreateSectionModal';
@@ -17,6 +17,13 @@ const Section = ({ selectedProjectID, selectedSectionID, setSelectedSectionID, s
         skip: !selectedProjectID,
     });
 
+    useEffect(() => {
+        const sections = sectionList?.data || [];
+        if (sections.length > 0 && !sections.some((section) => section?.id === selectedSectionID)) {
+            setSelectedSectionID(sections[0]?.id);
+            setSectionInfo(sections[0]);
+        }
+    }, [sectionList, selectedSectionID, setSelectedSectionID, setSectionInfo]);
 
     if (sectionLoading) {
         return <SectionSkeleton />

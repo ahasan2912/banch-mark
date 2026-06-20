@@ -70,8 +70,7 @@ const SelectedProject = () => {
             <button
                 onClick={handlePlaceOrder}
                 disabled={isLoading}
-                className="mt-5 px-8 py-3 rounded bg-[#497bc8] text-base font-medium text-white transition-colors hover:bg-[#5b8edc] cursor-pointer flex items-center justify-center gap-2"
-            >
+                className="mt-5 px-8 py-3 rounded bg-[#497bc8] text-base font-medium text-white transition-colors hover:bg-[#5b8edc] cursor-pointer flex items-center justify-center gap-2">
                 {isLoading && (
                     <span className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                 )}
