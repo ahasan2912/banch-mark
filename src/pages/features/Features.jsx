@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { images } from "../../assets/image";
 import HeadingTitle from "../../components/shared/HeadingTitle";
 import FeaturesContent from "./components/FeaturesContent";
+import { Link } from "react-router-dom";
 
 const Features = () => {
     useEffect(() => {
@@ -94,17 +95,17 @@ const Features = () => {
                         />
                     </div>
                     <div className="py-10 lg:pt-16 flex flex-col sm:flex-row gap-4 sm:justify-center" data-aos="fade-up" data-aos-delay="120">
-                        <button className="bg-[#1A3155]/80 text-white backdrop-blur-md 
+                        <Link to='' className="bg-[#1A3155]/80 text-white backdrop-blur-md 
                             px-6 py-3 rounded-md font-semibold 
                             border border-white/20 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
-                            Start Monitoring
-                        </button>
-                        <button className="bg-[#B7D8FF]/90 text-[#1A3155] 
+                            Report Generation
+                        </Link>
+                        <Link to='/contact-us' className="bg-[#B7D8FF]/90 text-[#1A3155] 
                             px-6 py-3 rounded-md font-bold 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                             Contact Us
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
