@@ -58,7 +58,7 @@ const Navbar = () => {
                         {
                             user?.role !== "ADMIN" ? (
                                 <Link to='/report-generation' className='bg-[#1A3155]/80 hover:bg-[#1A3155]/50 backdrop-blur-md text-white py-2 px-4 rounded-md border border-white/20 cursor-pointer'>
-                                    Request Demo
+                                    Report Generation
                                 </Link>
                             ) : (
                                 <Link to='/dashboard/admin-dashboard' className='bg-[#1A3155]/80 hover:bg-[#1A3155]/50 backdrop-blur-md text-white py-2 px-4 rounded-md border border-white/20 cursor-pointer'>

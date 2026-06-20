@@ -40,7 +40,7 @@ const DrawingUploadFile = ({ projectId }) => {
         if (res?.data?.success) {
             toast.success("Drawing updated successfully!");
         } else {
-            toast.error(res?.data?.message || "Drawing update failed!");
+            toast.error(res?.error?.data?.errors[0]?.message || "Drawing update failed!");
         };
     }
     return (

@@ -12,11 +12,11 @@ const ReportGenerateSidebar = () => {
             <nav className="w-full rounded-xl border border-slate-800 shadow-2xl h-fit mt-3">
                 <div className="bg-[#112240] p-4 rounded-lg mb-4 flex flex-col gap-1">
                     <NavLink to="view-servey" className={getLinkStyles}>
-                        View Surveys
+                        Add Surveys
                     </NavLink>
 
                     <NavLink to="view-event" className={getLinkStyles}>
-                        View Events
+                        Add Events
                     </NavLink>
 
                     <NavLink to="additional-info" className={getLinkStyles}>

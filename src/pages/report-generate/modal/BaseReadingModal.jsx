@@ -43,7 +43,7 @@ const BaseReadingModal = ({ isOpen, onClose }) => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
             <div className="bg-[#1a2b4b] w-full max-w-lg rounded-xl shadow-2xl border border-slate-700">
                 <div className="flex justify-between items-center p-4 border-b border-slate-700">
-                    <h2 className="text-white font-semibold text-lg">Add Basereading</h2>
+                    <h2 className="text-white font-semibold text-lg">Add Base Reading</h2>
                     <button type="button" onClick={handleClose} className="text-slate-400 hover:text-white">
                         <X size={20} />
                     </button>
@@ -80,7 +80,7 @@ const BaseReadingModal = ({ isOpen, onClose }) => {
                             {isLoading && (
                                 <span className="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin"></span>
                             )}
-                            {isLoading ? "Add Basereading..." : "Add Basereading"}
+                            {isLoading ? "Add Base Reading..." : "Add Base Reading"}
                         </button>
                     </div>
                 </form>
@@ -90,3 +90,5 @@ const BaseReadingModal = ({ isOpen, onClose }) => {
 };
 
 export default BaseReadingModal;
+
+
