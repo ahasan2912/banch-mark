@@ -9,6 +9,7 @@ import DeleteMessage from '../component/DeleteMessage';
 import { useDispatch } from 'react-redux';
 import { targetInformation } from '../../../features/target/targetSlice';
 import TargetSkeleton from '../../../components/laoding-skeleton/TargetSkeleton';
+import EditBaseReadingModal from '../modal/EditBaseReadingModal';
 
 const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
     const [targetCreate, setTargetCreate] = useState(false);
@@ -18,7 +19,7 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
     const [targetInfo, setTargetInfo] = useState();
     const dispatch = useDispatch();
     const [deleteSingleTarget, { isLoading: deleteLoading }] = useDeleteSingleTargetMutation();
-    const { data: targetList, isLoading } = useAllTargetListQuery({ projectId, sectionId }, {
+    const { data: targetList, isLoading, refetch } = useAllTargetListQuery({ projectId, sectionId }, {
         skip: !projectId || !sectionId,
     });
 
@@ -33,19 +34,20 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
         dispatch(targetInformation(target))
     };
 
-    const handleTargetCreateOpen = () => {
-        if (!selectedSectionID) {
-            toast.error("Please select a section first!");
-            return;
-        }
-        setTargetCreate(true);
-    };
+    // const handleTargetCreateOpen = () => {
+    //     if (!selectedSectionID) {
+    //         toast.error("Please select a section first!");
+    //         return;
+    //     }
+    //     setTargetCreate(true);
+    // };
 
     const handleTargetEditOpen = () => {
         if (!targetInfo) {
             toast.error("Please select a target first!");
             return;
         }
+        console.log('asfgasdg');
         setTargetEditOpen(true);
     }
 
@@ -54,7 +56,6 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
             toast.error("Please select a target first!");
             return;
         }
-
         setDeleteConfirmOpen(true);
     };
 
@@ -79,12 +80,13 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
         }
     }
 
+    console.log(targetEditOpne);
 
     return (
         <div className="w-1/2 p-4 border-r border-[#d1e4ff]">
             <div className="flex items-center gap-3 text-[#334155] font-bold text-base">
                 <span>Target</span>
-                <Plus onClick={handleTargetCreateOpen} size={21} className="text-[#60a5fa] cursor-pointer" />
+                {/* <Plus onClick={handleTargetCreateOpen} size={21} className="text-[#60a5fa] cursor-pointer" /> */}
                 <Pencil onClick={handleTargetEditOpen} size={18} className="text-[#60a5fa] cursor-pointer" />
                 <Trash2 onClick={handleTargetDelete} size={20} className="text-[#ef4444] cursor-pointer" />
             </div>
@@ -100,9 +102,11 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
             }
             {
                 targetEditOpne && (
-                    <EditTargetModal
+                    <EditBaseReadingModal
                         targetInfo={targetInfo}
-                        setIsModalOpen={setTargetEditOpen}
+                        isOpen={targetEditOpne}
+                        refetch={refetch}
+                        onClose={() => setTargetEditOpen(false)}
                     />
                 )
             }

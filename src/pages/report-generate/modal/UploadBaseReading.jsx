@@ -1,17 +1,15 @@
 import { CirclePlus, FileText } from "lucide-react";
 import { useRef, useState } from "react";
 import BaseReadingModal from "./BaseReadingModal";
-import { useSelector } from "react-redux";
-import { useAddBaseReadingMutation } from "../../../features/target/targetApi";
+import { useMultipleBaseReadingMutation } from "../../../features/target/targetApi";
 import { toast } from "react-toastify";
 
-const UploadBaseReading = () => {
+const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [baseReadingCsvFile, setBaseReadingCsvFile] = useState(null);
     const baseReadingCsvInputRef = useRef(null);
-    const { target } = useSelector((state => state?.target));
-    const { id: targetId, projectId } = target || {};
-    const [addBaseReading, { isLoading }] = useAddBaseReadingMutation();
+    // const [addBaseReading, { isLoading }] = useAddBaseReadingMutation();
+    const [multipleBaseReading, { isLoading }] = useMultipleBaseReadingMutation();
 
     const getShortFileName = (fileName) => {
         if (!fileName) return "";
@@ -27,10 +25,10 @@ const UploadBaseReading = () => {
         const formData = new FormData();
         formData.append("csvFile", baseReadingCsvFile);
 
-        const res = await addBaseReading({
+        const res = await multipleBaseReading({
             data: formData,
-            projectId: projectId,
-            targetId: targetId,
+            projectId: selectedProjectID,
+            sectionId: selectedSectionID,
         });
 
         if (res?.data?.success) {
@@ -55,20 +53,16 @@ const UploadBaseReading = () => {
     return (
         <div className="mt-5 flex w-full flex-col gap-4 rounded-lg border border-slate-700 bg-[#1e2d4d] px-6 py-4 shadow-lg sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
+                {/* single baseReading file.... */}
                 <button
-                    disabled={target === null}
+                    // disabled={target === null}
                     onClick={() => setIsModalOpen(true)}
-                    className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-70 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer"
-                >
+                    className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-70 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer">
                     <CirclePlus size={20} />
                     Base Reading
                 </button>
 
-                <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all ${
-                    target === null
-                        ? "cursor-not-allowed opacity-60"
-                        : "cursor-pointer hover:bg-[#294b88]"
-                } flex items-center gap-2 text-sm font-semibold`}>
+                <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all  opacity-60  hover:bg-[#294b88] flex items-center gap-2 text-sm font-semibold`}>
                     <FileText size={20} />
                     Choose File
                     <input
@@ -76,13 +70,14 @@ const UploadBaseReading = () => {
                         type="file"
                         accept=".csv"
                         className="hidden"
-                        disabled={target === null}
+                        // disabled={target === null}
                         onChange={handleBaseReadingCsvChange}
                     />
                 </label>
 
                 <button
-                    disabled={target === null || !baseReadingCsvFile || isLoading}
+                    // disabled={target === null || !baseReadingCsvFile || isLoading}
+                    disabled={isLoading}
                     onClick={handleBaseReadingCsvUpload}
                     className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-slate-500 disabled:text-slate-300 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer disabled:cursor-not-allowed disabled:shadow-none">
                     {isLoading ? (

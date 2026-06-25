@@ -55,6 +55,19 @@ export const targetApi = apiSlice.injectEndpoints({
             ]
         }),
 
+        multipleBaseReading: builder.mutation({
+            query: ({ projectId, sectionId, data }) => ({
+                url: `projects/${projectId}/sections/${sectionId}/base-readings/upload-csv`,
+                method: "PUT",
+                body: data,
+                credentials: "include",
+            }),
+            // invalidatesTags: (result, error, arg) => [
+            //     "Targets",
+            //     { type: "Target", id: arg.sectionId }
+            // ]
+        }),
+
     }),
 });
 
@@ -63,5 +76,8 @@ export const {
     useAllTargetListQuery,
     useEditTargetMutation,
     useDeleteSingleTargetMutation,
-    useAddBaseReadingMutation
+    useAddBaseReadingMutation,
+    useMultipleBaseReadingMutation
 } = targetApi;
+
+// projects/:projectId/sections/:sectionId/base-readings/upload-csv

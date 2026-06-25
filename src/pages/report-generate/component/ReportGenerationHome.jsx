@@ -14,6 +14,7 @@ import { useLocation } from 'react-router-dom';
 import BaseReadingModal from '../modal/BaseReadingModal';
 import { useDispatch } from 'react-redux';
 import { eventInformation } from '../../../features/event/eventSlice';
+import BaseReadingPerTarget from '../target/BaseReadingPerTarget';
 
 const ReportGenerationHome = ({ setProjectId }) => {
     const [selectedProjectIDValue, setSelectedProjectIDValue] = useState("");
@@ -112,7 +113,14 @@ const ReportGenerationHome = ({ setProjectId }) => {
                 </div>
                 {
                     location?.pathname === '/report-generation' && (
-                        <UploadBaseReading selectedProjectID={selectedProjectID} selectedProject={selectedProject} />
+                        <div>
+                            <UploadBaseReading
+                                selectedProjectID={selectedProjectID}
+                                selectedProject={selectedProject}
+                                selectedSectionID={selectedSectionID}
+                            />
+                            <BaseReadingPerTarget />
+                        </div>
                     )
                 }
             </div>

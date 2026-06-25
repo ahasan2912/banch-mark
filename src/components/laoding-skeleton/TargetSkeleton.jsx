@@ -6,7 +6,7 @@ const TargetSkeleton = () => {
         <div className="w-1/2 p-4 border-r border-[#d1e4ff] animate-pulse">
             <div className="flex items-center gap-3 text-[#334155] font-bold text-base">
                 <span>Target</span>
-                <Plus size={21} className="text-[#60a5fa] cursor-pointer" />
+                {/* <Plus size={21} className="text-[#60a5fa] cursor-pointer" /> */}
                 <Pencil size={18} className="text-[#60a5fa] cursor-pointer" />
                 <Trash2 size={20} className="text-[#ef4444] cursor-pointer" />
             </div>
