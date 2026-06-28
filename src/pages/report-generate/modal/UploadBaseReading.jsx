@@ -1,15 +1,18 @@
 import { CirclePlus, FileText } from "lucide-react";
 import { useRef, useState } from "react";
 import BaseReadingModal from "./BaseReadingModal";
-import { useMultipleBaseReadingMutation } from "../../../features/target/targetApi";
+import {
+    useLazyAllTargetListQuery,
+    useMultipleBaseReadingMutation
+} from "../../../features/target/targetApi";
 import { toast } from "react-toastify";
 
 const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [baseReadingCsvFile, setBaseReadingCsvFile] = useState(null);
     const baseReadingCsvInputRef = useRef(null);
-    // const [addBaseReading, { isLoading }] = useAddBaseReadingMutation();
     const [multipleBaseReading, { isLoading }] = useMultipleBaseReadingMutation();
+    const [refreshTargets] = useLazyAllTargetListQuery();
 
     const getShortFileName = (fileName) => {
         if (!fileName) return "";
@@ -32,6 +35,10 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
         });
 
         if (res?.data?.success) {
+            await refreshTargets({
+                projectId: selectedProjectID,
+                sectionId: selectedSectionID,
+            }, false);
             toast.success("Basereading added successfully!");
             setBaseReadingCsvFile(null);
             if (baseReadingCsvInputRef.current) {
@@ -59,7 +66,7 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
                     onClick={() => setIsModalOpen(true)}
                     className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-70 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer">
                     <CirclePlus size={20} />
-                    Base Reading
+                    BaseReading
                 </button>
 
                 <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all  opacity-60  hover:bg-[#294b88] flex items-center gap-2 text-sm font-semibold`}>
@@ -85,7 +92,7 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
                     ) : (
                         <CirclePlus size={20} />
                     )}
-                    {isLoading ? "Uploading Csv..." : "Base Reading Csv"}
+                    {isLoading ? "Uploading Csv..." : "BaseReading Csv"}
                 </button>
             </div>
             {baseReadingCsvFile && (

@@ -4,7 +4,7 @@ import { ChevronDown, X } from "lucide-react";
 import { useProjectCreateMutation } from "../../../features/projects/projectApi";
 import { toast } from "react-toastify";
 
-const NewProjectModal = ({ setIsModalOpen }) => {
+const NewProjectModal = ({ setIsModalOpen, onProjectCreated }) => {
     const [projectCreate, { isLoading }] = useProjectCreateMutation();
     const {
         register,
@@ -41,6 +41,11 @@ const NewProjectModal = ({ setIsModalOpen }) => {
         const res = await projectCreate(payload);
         if (res?.data?.success) {
             toast.success("Project created successfully!");
+            const createdProject = res?.data?.data?.data || res?.data?.data || {};
+            onProjectCreated?.({
+                ...createdProject,
+                name: createdProject?.name || payload.name,
+            });
             setIsModalOpen(false);
         } else {
             toast.error(res?.data?.message || "Project creation failed!");

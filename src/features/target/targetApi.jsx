@@ -62,10 +62,7 @@ export const targetApi = apiSlice.injectEndpoints({
                 body: data,
                 credentials: "include",
             }),
-            // invalidatesTags: (result, error, arg) => [
-            //     "Targets",
-            //     { type: "Target", id: arg.sectionId }
-            // ]
+            invalidatesTags: ["Targets"]
         }),
 
     }),
@@ -74,6 +71,7 @@ export const targetApi = apiSlice.injectEndpoints({
 export const {
     useTargetCreateMutation,
     useAllTargetListQuery,
+    useLazyAllTargetListQuery,
     useEditTargetMutation,
     useDeleteSingleTargetMutation,
     useAddBaseReadingMutation,

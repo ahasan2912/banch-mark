@@ -106,7 +106,7 @@ const Section = ({ selectedProjectID, selectedSectionID, setSelectedSectionID, s
             }
 
             {/* Show section list */}
-            <div className="min-h-100 mt-4 space-y-2 overflow-y-auto pr-2 custom-scrollbar">
+            <div className="h-100 mt-4 space-y-2 overflow-y-auto pr-2 custom-scrollbar">
                 {sections.length === 0 ? (
                     <p className="text-sm text-slate-500">No section found</p>
                 ) : (

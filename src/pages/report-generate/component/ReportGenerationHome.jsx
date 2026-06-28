@@ -15,9 +15,11 @@ import BaseReadingModal from '../modal/BaseReadingModal';
 import { useDispatch } from 'react-redux';
 import { eventInformation } from '../../../features/event/eventSlice';
 import BaseReadingPerTarget from '../target/BaseReadingPerTarget';
+import { removeTargetInfo } from '../../../features/target/targetSlice';
 
 const ReportGenerationHome = ({ setProjectId }) => {
     const [selectedProjectIDValue, setSelectedProjectIDValue] = useState("");
+    const [pendingProject, setPendingProject] = useState(null);
     const [newProjectOpen, setNewProjectOpen] = useState(false);
     const [editProjectOpen, setEditProjectOpen] = useState(false);
     const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
@@ -29,7 +31,15 @@ const ReportGenerationHome = ({ setProjectId }) => {
     const dispatch = useDispatch();
 
     const projects = projecstList?.data?.data || [];
-    const selectedProjectID = selectedProjectIDValue || (projects[0]?.id ? String(projects[0].id) : "");
+    const pendingProjectMatch = pendingProject
+        ? projects.find((project) => (
+            (pendingProject?.id && String(project?.id) === String(pendingProject.id))
+            || project?.name === pendingProject?.name
+        ))
+        : null;
+    const selectedProjectID = pendingProject
+        ? (pendingProjectMatch?.id ? String(pendingProjectMatch.id) : "")
+        : selectedProjectIDValue || (projects[0]?.id ? String(projects[0].id) : "");
 
     useEffect(() => {
         dispatch(eventInformation({
@@ -48,9 +58,19 @@ const ReportGenerationHome = ({ setProjectId }) => {
 
     const handleProjectChange = (e) => {
         const projectId = e.target.value;
+        setPendingProject(null);
         setSelectedProjectIDValue(projectId);
         setSelectedSectionID("");
         setSectionInfo(null);
+        dispatch(removeTargetInfo());
+    };
+
+    const handleProjectCreated = (createdProject) => {
+        setPendingProject(createdProject);
+        setSelectedProjectIDValue("");
+        setSelectedSectionID("");
+        setSectionInfo(null);
+        dispatch(removeTargetInfo());
     };
 
     const handleProjectDelete = async () => {
@@ -84,7 +104,12 @@ const ReportGenerationHome = ({ setProjectId }) => {
                         <Trash2 onClick={() => setDeleteConfirmOpen(true)} size={20} className="text-[#ef4444] cursor-pointer" />
                     </div>
                     {
-                        newProjectOpen && <NewProjectModal setIsModalOpen={setNewProjectOpen} />
+                        newProjectOpen && (
+                            <NewProjectModal
+                                setIsModalOpen={setNewProjectOpen}
+                                onProjectCreated={handleProjectCreated}
+                            />
+                        )
                     }
                     {
                         editProjectOpen && <EditProjectModal setIsModalOpen={setEditProjectOpen} projectId={selectedProjectID} />
@@ -102,13 +127,19 @@ const ReportGenerationHome = ({ setProjectId }) => {
                 <div className="bg-[#f0f7ff] rounded-b-lg border-t border-slate-700  relative overflow-y-auto custom-scrollbar min-h-75">
                     <div className="flex min-h-full">
                         <Section
+                            key={selectedProjectID || "no-project"}
                             selectedProjectID={selectedProjectID}
                             selectedSectionID={selectedSectionID}
                             setSelectedSectionID={setSelectedSectionID}
                             sectionInfo={sectionInfo}
                             setSectionInfo={setSectionInfo}
                         />
-                        <Target selectedProjectID={selectedProjectID} selectedSectionID={selectedSectionID} sectionInfo={sectionInfo} />
+                        <Target
+                            key={`${selectedProjectID}-${selectedSectionID}`}
+                            selectedProjectID={selectedProjectID}
+                            selectedSectionID={selectedSectionID}
+                            sectionInfo={sectionInfo}
+                        />
                     </div>
                 </div>
                 {

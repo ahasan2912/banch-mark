@@ -14,15 +14,16 @@ const EditBaseReadingModal = ({ isOpen, onClose, targetInfo, refetch }) => {
 
     useEffect(() => {
         reset({
+            name: selectedTarget?.name ?? "",
             E: baseReading?.E ?? "",
             N: baseReading?.N ?? "",
             Z: baseReading?.Z ?? "",
         });
-    }, [baseReading?.E, baseReading?.N, baseReading?.Z, reset]);
+    }, [selectedTarget?.name, baseReading?.E, baseReading?.N, baseReading?.Z, reset]);
 
     const handleFormSubmit = async (data) => {
         const payload = {
-            name: selectedTarget?.name,
+            name: data?.name,
             baseReading: {
                 E: Number(data?.E),
                 N: Number(data?.N),
@@ -64,6 +65,19 @@ const EditBaseReadingModal = ({ isOpen, onClose, targetInfo, refetch }) => {
                 </div>
 
                 <form onSubmit={handleSubmit(handleFormSubmit)} className="p-6 space-y-5">
+                    <div>
+                        <label className="block text-slate-300 text-sm mb-1.5">Target</label>
+                        <input
+                            type="text"
+                            placeholder="Enter Target"
+                            {...register("name", {
+                                required: "Target is required",
+                            })}
+                            className="w-full bg-[#1e2f56] border border-slate-500 rounded-md p-2.5 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500 outline-none transition"
+                        />
+                        {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name.message}</p>}
+                    </div>
+
                     {['E', 'N', 'Z'].map((field) => (
                         <div key={field}>
                             <label className="block text-slate-300 text-sm mb-1.5">{field}</label>

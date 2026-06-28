@@ -1,5 +1,5 @@
 import { Pencil, Plus, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import CreateTargetModal from '../modal/CreateTargetModal';
 import { toast } from 'react-toastify';
 import { useAllTargetListQuery, useDeleteSingleTargetMutation } from '../../../features/target/targetApi';
@@ -7,7 +7,7 @@ import ReportGenerationHomeSkeleton from '../../../components/laoding-skeleton/R
 import EditTargetModal from '../modal/EditTargetModal';
 import DeleteMessage from '../component/DeleteMessage';
 import { useDispatch } from 'react-redux';
-import { targetInformation } from '../../../features/target/targetSlice';
+import { removeTargetInfo, targetInformation } from '../../../features/target/targetSlice';
 import TargetSkeleton from '../../../components/laoding-skeleton/TargetSkeleton';
 import EditBaseReadingModal from '../modal/EditBaseReadingModal';
 
@@ -23,27 +23,32 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
         skip: !projectId || !sectionId,
     });
 
+    const targets = targetList?.data || [];
+    const selectedTarget = targetInfo || targets[0] || null;
+
+    useEffect(() => {
+        if (targetInfo) {
+            return;
+        }
+
+        if (targetList?.data?.[0]) {
+            dispatch(targetInformation(targetList.data[0]));
+        } else {
+            dispatch(removeTargetInfo());
+        }
+    }, [targetList, targetInfo, dispatch]);
+
     if (isLoading) {
         return <TargetSkeleton />
     }
-
-    const targets = targetList?.data || [];
 
     const handleTargetSelect = (target) => {
         setTargetInfo(target);
         dispatch(targetInformation(target))
     };
 
-    // const handleTargetCreateOpen = () => {
-    //     if (!selectedSectionID) {
-    //         toast.error("Please select a section first!");
-    //         return;
-    //     }
-    //     setTargetCreate(true);
-    // };
-
     const handleTargetEditOpen = () => {
-        if (!targetInfo) {
+        if (!selectedTarget) {
             toast.error("Please select a target first!");
             return;
         }
@@ -52,7 +57,7 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
     }
 
     const handleTargetDelete = () => {
-        if (!targetInfo) {
+        if (!selectedTarget) {
             toast.error("Please select a target first!");
             return;
         }
@@ -60,14 +65,14 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
     };
 
     const handleTargetDeleteConfirm = async () => {
-        if (!targetInfo) {
+        if (!selectedTarget) {
             toast.error("Please select a target first!");
             return;
         }
 
         const payload = {
             projectId: selectedProjectID,
-            targetId: targetInfo?.id
+            targetId: selectedTarget?.id
         }
 
         const res = await deleteSingleTarget(payload);
@@ -103,7 +108,7 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
             {
                 targetEditOpne && (
                     <EditBaseReadingModal
-                        targetInfo={targetInfo}
+                        targetInfo={selectedTarget}
                         isOpen={targetEditOpne}
                         refetch={refetch}
                         onClose={() => setTargetEditOpen(false)}
@@ -114,18 +119,18 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
                 deleteConfirmOpen && <DeleteMessage
                     setDeleteConfirmOpen={setDeleteConfirmOpen}
                     deleteLoading={deleteLoading}
-                    selectedProject={targetInfo}
+                    selectedProject={selectedTarget}
                     itemType="target"
                     handleProjectDelete={handleTargetDeleteConfirm}
                 />
             }
             {/* Show target list */}
-            <div className="min-h-100 mt-4 space-y-2 overflow-y-auto pr-2 custom-scrollbar">
+            <div className="h-100 mt-4 space-y-2 overflow-y-scroll pr-2 custom-scrollbar">
                 {targets.length === 0 ? (
                     <p className="text-sm text-slate-500">No target found</p>
                 ) : (
                     targets.map((target) => {
-                        const isSelected = targetInfo?.id === target?.id;
+                        const isSelected = selectedTarget?.id === target?.id;
 
                         return (
                             <div key={target?.id} className='max-w-full'>
