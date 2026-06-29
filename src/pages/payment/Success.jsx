@@ -1,11 +1,17 @@
 import { CheckCircle2, FileText, Home, ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import apiSlice from "../../features/api/apiSlice";
 
 const Success = () => {
+    const dispatch = useDispatch();
+
     useEffect(() => {
         window.scrollTo(0, 0);
-    }, []);
+        // Invalidate the Reports cache so the report page fetches fresh data
+        dispatch(apiSlice.util.invalidateTags(["Reports"]));
+    }, [dispatch]);
 
     return (
         <div

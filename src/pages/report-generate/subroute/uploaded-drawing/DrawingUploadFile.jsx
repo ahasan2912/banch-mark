@@ -23,7 +23,11 @@ const DrawingUploadFile = ({ projectId }) => {
     const handleFileChange = (e) => {
         const selectedFiles = Array.from(e.target.files);
 
-        if (selectedFiles.length > 5) {
+        if (selectedFiles.length === 0) {
+            return;
+        }
+
+        if (images.length + selectedFiles.length > 5) {
             toast.error("You can upload a maximum of 5 images at a time.");
             e.target.value = "";
             return;
@@ -36,11 +40,12 @@ const DrawingUploadFile = ({ projectId }) => {
             return;
         }
 
-        imagesRef.current.forEach(({ previewUrl }) => URL.revokeObjectURL(previewUrl));
-        updateImages(selectedFiles.map((file) => ({
+        const nextImages = selectedFiles.map((file) => ({
             file,
             previewUrl: URL.createObjectURL(file),
-        })));
+        }));
+        updateImages([...images, ...nextImages]);
+        e.target.value = "";
     };
 
     const handleRemoveImage = (imageIndex) => {

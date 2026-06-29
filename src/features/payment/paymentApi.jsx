@@ -9,6 +9,7 @@ export const paymentApi = apiSlice.injectEndpoints({
                 body: data,
                 credentials: "include",
             }),
+            invalidatesTags: ["Reports"],
         }),
     }),
 });

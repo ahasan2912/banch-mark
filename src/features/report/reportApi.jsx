@@ -7,7 +7,8 @@ export const reportApi = apiSlice.injectEndpoints({
                 url: '/payments/reports',
                 method: 'GET',
                 credentials: "include",
-            })
+            }),
+            providesTags: ["Reports"],
         }),
     }),
 });
