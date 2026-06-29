@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 
 const SelectedProject = () => {
     const { projects } = useSelector(state => state?.project);
+    console.log(projects);
     const [paymentCreate, { isLoading }] = usePaymentCreateMutation();
 
     const total = (projects?.length || 0) * 120;
@@ -17,8 +18,8 @@ const SelectedProject = () => {
 
         if (total > 0) {
             const res = await paymentCreate(payload);
-            if(res?.data?.success){
-                 window.location.href = res?.data?.data?.stripe?.checkoutUrl;
+            if (res?.data?.success) {
+                window.location.href = res?.data?.data?.stripe?.checkoutUrl;
             }
         } else {
             toast.error('You are not selected any project!');
