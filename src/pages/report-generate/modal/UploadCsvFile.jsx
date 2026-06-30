@@ -5,18 +5,26 @@ import { toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
 
 const UploadModal = ({ setIsOpen }) => {
+    const [date, setDate] = useState("");
+    const [error, setError] = useState("");
     const [fileName, setFileName] = useState('');
     const [surveyCSVUploaded, { isLoading }] = useSurveyCSVUploadedMutation();
-    const { target } = useSelector((state => state?.target));
-    const { id: targetId, projectId } = target || {};
-
+    const { section } = useSelector((state => state?.section));
+    const { projectId, id } = section;
     const handleUploadButton = async () => {
+        if (!date) {
+            setError("Survey date is required");
+            return;
+        }
+        setError("");
+
         const formData = new FormData();
+        formData.append("surveyDate", JSON.stringify(date));
         formData.append("csvFile", fileName);
 
         const res = await surveyCSVUploaded({
             data: formData,
-            targetId: targetId,
+            sectionId: id,
             projectId: projectId
         });
         if (res?.data?.success) {
@@ -38,7 +46,7 @@ const UploadModal = ({ setIsOpen }) => {
             >
                 <div className="flex justify-between items-center p-4 border-b border-blue-800/50">
                     <h2 className="text-lg font-semibold">
-                        Upload Readings from CSV file
+                        Upload servey csv file
                     </h2>
                     <button
                         onClick={() => setIsOpen(false)}
@@ -63,7 +71,25 @@ const UploadModal = ({ setIsOpen }) => {
                         <li>7. Only CSV format is accepted (XLS files will not work).</li>
                     </ol>
 
-                    <div className="flex border border-blue-400/30 rounded overflow-hidden h-10">
+                    <div>
+                        <label className="block text-slate-300 text-sm mb-1.5">
+                            Survey Date
+                        </label>
+                        <input
+                            type="date"
+                            value={date}
+                            onChange={(e) => setDate(e.target.value)}
+                            className="w-full border border-blue-500 rounded-md p-2.5 text-white focus:outline-none outline-none transition cursor-pointer [&::-webkit-calendar-picker-indicator]:invert [&::-webkit-calendar-picker-indicator]:brightness-200"
+                        />
+
+                        {error && (
+                            <p className="text-red-400 text-xs mt-1">
+                                {error}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="flex border border-blue-500 rounded overflow-hidden h-12">
                         <label className="px-4 flex items-center cursor-pointer text-sm font-medium w-full">
                             <input
                                 type="file"

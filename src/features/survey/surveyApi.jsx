@@ -13,8 +13,8 @@ export const surveyApi = apiSlice.injectEndpoints({
         }),
 
         surveyCSVUploaded: builder.mutation({
-            query: ({ projectId, targetId, data }) => ({
-                url: `/projects/${projectId}/targets/${targetId}/surveys/upload-csv`,
+            query: ({ projectId, sectionId, data }) => ({
+                url: `/projects/${projectId}/sections/${sectionId}/surveys/upload-csv`,
                 headers: {
                     "Content-Type": "application/formdata"
                 },
@@ -55,8 +55,6 @@ export const surveyApi = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ["Surveys"]
         }),
-
-
     }),
 });
 
@@ -68,3 +66,9 @@ export const {
     useDeleteSurveyMutation,
 
 } = surveyApi;
+
+
+// /projects/:projectId/sections/:sectionId/surveys/upload-csv
+
+// privious
+// /projects/:projectId/targets/:targetId/surveys/upload-csv

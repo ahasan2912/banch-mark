@@ -15,9 +15,9 @@ const ReportGenerateSidebar = () => {
                         Add Surveys
                     </NavLink>
 
-                    <NavLink to="view-event" className={getLinkStyles}>
+                    {/* <NavLink to="view-event" className={getLinkStyles}>
                         Add Events
-                    </NavLink>
+                    </NavLink> */}
 
                     <NavLink to="additional-info" className={getLinkStyles}>
                         Additional Info

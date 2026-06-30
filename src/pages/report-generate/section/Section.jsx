@@ -7,10 +7,13 @@ import EditSectionModal from '../modal/EditSectionModal';
 import { toast } from 'react-toastify';
 import DeleteMessage from '../component/DeleteMessage';
 import SectionSkeleton from '../../../components/laoding-skeleton/SectionSkeleton';
+import { useDispatch } from 'react-redux';
+import { sectionInformation } from '../../../features/section/sectionSlice';
 
 const Section = ({ selectedProjectID, selectedSectionID, setSelectedSectionID, sectionInfo, setSectionInfo }) => {
     const [sectionCreate, setSectionCreate] = useState(false);
     const [sectionedit, setSectionedit] = useState(false);
+    const dispatch = useDispatch();
     const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
     const [deleteSingleSection, { isLoading: deleteLoading }] = useDeleteSingleSectionMutation();
     const { data: sectionList, isLoading: sectionLoading } = useAllSectionListQuery(selectedProjectID, {
@@ -31,8 +34,9 @@ const Section = ({ selectedProjectID, selectedSectionID, setSelectedSectionID, s
 
     const sections = sectionList?.data || [];
     const handleSectionSelect = (section) => {
+        dispatch(sectionInformation(section));
         setSelectedSectionID(section?.id);
-        setSectionInfo(section)
+        setSectionInfo(section);
     };
 
     const handleEditSectionOpen = () => {
