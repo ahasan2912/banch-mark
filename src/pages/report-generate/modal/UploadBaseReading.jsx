@@ -61,13 +61,13 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
         <div className="mt-5 flex w-full flex-col gap-4 rounded-lg border border-slate-700 bg-[#1e2d4d] px-6 py-4 shadow-lg sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap items-center gap-2">
                 {/* single baseReading file.... */}
-                <button
+                {/* <button
                     // disabled={target === null}
                     onClick={() => setIsModalOpen(true)}
                     className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-70 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer">
                     <CirclePlus size={20} />
                     BaseReading
-                </button>
+                </button> */}
 
                 <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all  opacity-60  hover:bg-[#294b88] flex items-center gap-2 text-sm font-semibold`}>
                     <FileText size={20} />

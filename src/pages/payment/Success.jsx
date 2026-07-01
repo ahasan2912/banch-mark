@@ -1,17 +1,23 @@
 import { CheckCircle2, FileText, Home, ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import apiSlice from "../../features/api/apiSlice";
 
 const Success = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     useEffect(() => {
         window.scrollTo(0, 0);
         // Invalidate the Reports cache so the report page fetches fresh data
         dispatch(apiSlice.util.invalidateTags(["Reports"]));
     }, [dispatch]);
+
+    const handleReportPage = () => {
+        window.location.reload(true);
+        navigate("/report-generation/view-report");
+    }
 
     return (
         <div
@@ -65,13 +71,13 @@ const Success = () => {
                             </div>
 
                             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-                                <Link
-                                    to="/report-generation/view-report"
+                                <button
+                                    onClick={handleReportPage}
                                     className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-[#B7D8FF]/90 px-6 py-3 font-bold text-[#1A3155] transition-all duration-300 hover:bg-[#B7D8FF]/70"
                                 >
                                     <FileText className="h-5 w-5" />
                                     Go to Reports
-                                </Link>
+                                </button>
                                 <Link
                                     to="/"
                                     className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md border border-white/20 bg-[#1A3155]/80 px-6 py-3 font-semibold text-white backdrop-blur-md transition-all duration-300 hover:bg-[#1A3155]/50"
