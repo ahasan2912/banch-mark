@@ -13,9 +13,8 @@ const Success = () => {
         // Invalidate the Reports cache so the report page fetches fresh data
         dispatch(apiSlice.util.invalidateTags(["Reports"]));
     }, [dispatch]);
-
+    // /report-generation/view-report
     const handleReportPage = () => {
-        window.location.reload(true);
         navigate("/report-generation/view-report");
     }
 

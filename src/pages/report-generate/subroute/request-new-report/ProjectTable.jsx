@@ -1,4 +1,5 @@
 import React from 'react';
+import { Eye } from 'lucide-react';
 import { useAllProjectsListQuery } from '../../../../features/projects/projectApi';
 import ProjectTableSkeleton from '../../../../components/laoding-skeleton/ProjectTableSkeleton';
 
@@ -18,6 +19,18 @@ const ProjectTable = ({ selectedRows, setSelectedRows }) => {
         setSelectedRows((previousRows) =>
             previousRows.filter((selectedRow) => selectedRow.rowId !== row.rowId)
         );
+    };
+
+    const handleReportView = (link) => {
+        if (!link) {
+            return;
+        }
+
+        const reportWindow = window.open(link, "_blank", "noopener,noreferrer");
+
+        if (reportWindow) {
+            reportWindow.opener = null;
+        }
     };
 
     function formatDateToDMY(isoDate) {
@@ -51,15 +64,26 @@ const ProjectTable = ({ selectedRows, setSelectedRows }) => {
                             {item.totalSurvey}
                         </td>
                         <td className="px-3 text-center">
-                            <input
-                                type="checkbox"
-                                aria-label={`Select ${item.name}`}
-                                checked={isSelected}
-                                onChange={(event) =>
-                                    handleSelectRow(row, event.target.checked)
-                                }
-                                className="h-4.5 w-4.5 cursor-pointer rounded-sm border-2 border-[#142e53] accent-[#142e53]"
-                            />
+                            {item.reportPdfUrl ? (
+                                <button
+                                    type="button"
+                                    onClick={() => handleReportView(item.reportPdfUrl)}
+                                    className="inline-flex cursor-pointer items-center justify-center text-[#102b50] transition hover:text-[#1b5f99]"
+                                    aria-label={`View report for ${item.name}`}
+                                >
+                                    <Eye size={22} />
+                                </button>
+                            ) : (
+                                <input
+                                    type="checkbox"
+                                    aria-label={`Select ${item.name}`}
+                                    checked={isSelected}
+                                    onChange={(event) =>
+                                        handleSelectRow(row, event.target.checked)
+                                    }
+                                    className="h-4.5 w-4.5 cursor-pointer rounded-sm border-2 border-[#142e53] accent-[#142e53]"
+                                />
+                            )}
                         </td>
                     </tr>
                 );
