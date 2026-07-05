@@ -10,6 +10,7 @@ const UploadModal = ({ setIsOpen }) => {
     const [fileName, setFileName] = useState('');
     const [surveyCSVUploaded, { isLoading }] = useSurveyCSVUploadedMutation();
     const { section } = useSelector((state => state?.section));
+    console.log(section);
     const { projectId, id } = section;
     const handleUploadButton = async () => {
         if (!date) {

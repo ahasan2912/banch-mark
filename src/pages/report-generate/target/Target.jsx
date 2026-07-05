@@ -85,8 +85,6 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
         }
     }
 
-    console.log(targetEditOpne);
-
     return (
         <div className="w-1/2 p-4 border-r border-[#d1e4ff]">
             <div className="flex items-center gap-3 text-[#334155] font-bold text-base">

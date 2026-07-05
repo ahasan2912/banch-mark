@@ -55,6 +55,7 @@ const OtpVerification = React.lazy(() => import("../pages/auth/OtpVerification")
 const ForgotPasswordOTP = React.lazy(() => import("../pages/auth/ForgotPasswordOTP"));
 const Success = React.lazy(() => import("../pages/payment/Success"));
 const Cancel = React.lazy(() => import("../pages/payment/Cancel"));
+const MultipleReport = React.lazy(() => import("../pages/report-generate/subroute/multiple-report/MultipleReport"));
 
 const router = createBrowserRouter([
     {
@@ -209,8 +210,12 @@ const router = createBrowserRouter([
                         element: <Suspense fallback={<LoadingSpiner />}><ArchiveProject /></Suspense>
                     },
                     {
-                        path: "view-report",
+                        path: "report-list",
                         element: <Suspense fallback={<LoadingSpiner />}><ViewReport /></Suspense>
+                    },
+                    {
+                        path: "view-report/:id",
+                        element: <Suspense fallback={<LoadingSpiner />}><MultipleReport /></Suspense>
                     },
                     {
                         path: "request-report",
@@ -218,7 +223,7 @@ const router = createBrowserRouter([
                     },
                     {
                         path: "order-place",
-                        element: <Suspense fallback={<LoadingSpiner />}><SelectedProject/></Suspense>
+                        element: <Suspense fallback={<LoadingSpiner />}><SelectedProject /></Suspense>
                     },
                     {
                         path: "reinstate-project",

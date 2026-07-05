@@ -33,7 +33,7 @@ const Banner = () => {
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                             Request Demo
                         </Link>
-                        <Link to='/report-generation/view-report' className="bg-[#B7D8FF]/90 text-[#1A3155] 
+                        <Link to='/report-generation/report-list' className="bg-[#B7D8FF]/90 text-[#1A3155] 
                             px-6 py-3 rounded-md font-bold 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                             View Reports

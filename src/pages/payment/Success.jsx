@@ -15,7 +15,7 @@ const Success = () => {
     }, [dispatch]);
     // /report-generation/view-report
     const handleReportPage = () => {
-        navigate("/report-generation/view-report");
+        navigate("/report-generation/report-list");
     }
 
     return (

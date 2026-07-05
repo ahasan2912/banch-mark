@@ -31,7 +31,7 @@ const ReportGenerateSidebar = () => {
                     {/* <NavLink to="archive-project" className={getLinkStyles}>
                         Archive This Project
                     </NavLink> */}
-                    <NavLink to="view-report" className={getLinkStyles}>
+                    <NavLink to="report-list" className={getLinkStyles}>
                         View Report
                     </NavLink>
                 </div>

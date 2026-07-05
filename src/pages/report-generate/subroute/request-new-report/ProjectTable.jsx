@@ -1,51 +1,40 @@
 import React from 'react';
 import { Eye } from 'lucide-react';
-import { useAllProjectsListQuery } from '../../../../features/projects/projectApi';
 import ProjectTableSkeleton from '../../../../components/laoding-skeleton/ProjectTableSkeleton';
 
-const ProjectTable = ({ selectedRows, setSelectedRows }) => {
-    const { data: projects, isLoading } = useAllProjectsListQuery();
+function formatDateToDMY(isoDate) {
+    const date = new Date(isoDate);
+    const day = String(date.getUTCDate()).padStart(2, "0");
+    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+    const year = date.getUTCFullYear();
+    return `${day}-${month}-${year}`;
+}
 
+const handleReportView = (link) => {
+    if (!link) return;
+    const reportWindow = window.open(link, "_blank", "noopener,noreferrer");
+    if (reportWindow) reportWindow.opener = null;
+};
+
+const ProjectTable = ({ pagedData, isLoading, selectedRows, setSelectedRows }) => {
     if (isLoading) {
-        return <ProjectTableSkeleton />
+        return <ProjectTableSkeleton />;
     }
 
     const handleSelectRow = (row, checked) => {
         if (checked) {
-            setSelectedRows((previousRows) => [...previousRows, row]);
+            setSelectedRows((prev) => [...prev, row]);
             return;
         }
-
-        setSelectedRows((previousRows) =>
-            previousRows.filter((selectedRow) => selectedRow.rowId !== row.rowId)
+        setSelectedRows((prev) =>
+            prev.filter((selectedRow) => selectedRow.rowId !== row.rowId)
         );
     };
 
-    const handleReportView = (link) => {
-        if (!link) {
-            return;
-        }
-
-        const reportWindow = window.open(link, "_blank", "noopener,noreferrer");
-
-        if (reportWindow) {
-            reportWindow.opener = null;
-        }
-    };
-
-    function formatDateToDMY(isoDate) {
-        const date = new Date(isoDate);
-
-        const day = String(date.getUTCDate()).padStart(2, "0");
-        const month = String(date.getUTCMonth() + 1).padStart(2, "0");
-        const year = date.getUTCFullYear();
-
-        return `${day}-${month}-${year}`;
-    }
     return (
         <tbody>
-            {projects?.data?.data?.map((item, index) => {
-                const row = { ...item, rowId: index };
+            {pagedData.map((item, index) => {
+                const row = { ...item, rowId: item.id ?? index };
                 const isSelected = selectedRows.some(
                     (selectedRow) => selectedRow.rowId === row.rowId
                 );
@@ -53,7 +42,8 @@ const ProjectTable = ({ selectedRows, setSelectedRows }) => {
                 return (
                     <tr
                         key={`${item.id}-${index}`}
-                        className="h-12.25 border-t-[3px] border-[#afd9ff] bg-[#eaf8ff]">
+                        className="h-12.25 border-t-[3px] border-[#afd9ff] bg-[#eaf8ff]"
+                    >
                         <td className="px-3 text-base font-normal text-[#102b50]">
                             {item.name}
                         </td>
@@ -78,9 +68,7 @@ const ProjectTable = ({ selectedRows, setSelectedRows }) => {
                                     type="checkbox"
                                     aria-label={`Select ${item.name}`}
                                     checked={isSelected}
-                                    onChange={(event) =>
-                                        handleSelectRow(row, event.target.checked)
-                                    }
+                                    onChange={(e) => handleSelectRow(row, e.target.checked)}
                                     className="h-4.5 w-4.5 cursor-pointer rounded-sm border-2 border-[#142e53] accent-[#142e53]"
                                 />
                             )}
