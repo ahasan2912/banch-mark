@@ -20,9 +20,9 @@ const BaseReadingPerTarget = () => {
                         <tbody className="bg-[#eef8ff] text-slate-800 text-base">
                             <tr className="border-b border-blue-100 hover:bg-blue-50 transition relative">
                                 <td className="px-4 py-3 text-base whitespace-nowrap">{target?.name}</td>
-                                <td className="px-4 py-3 text-base border-l border-blue-100"> {E}</td>
-                                <td className="px-4 py-3 text-base border-l border-blue-100">{N} </td>
-                                <td className="px-4 py-3 text-base border-l border-blue-100">{Z} </td>
+                                <td className="px-4 py-3 text-base border-l border-blue-100"> {Number(E).toFixed(3)}</td>
+                                <td className="px-4 py-3 text-base border-l border-blue-100">{Number(N).toFixed(3)} </td>
+                                <td className="px-4 py-3 text-base border-l border-blue-100">{Number(Z).toFixed(3)} </td>
                             </tr>
                         </tbody>
                     </table>
@@ -33,3 +33,4 @@ const BaseReadingPerTarget = () => {
 };
 
 export default BaseReadingPerTarget;
+
