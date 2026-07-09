@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReportsListQuery } from "../../../../features/report/reportApi";
 import ReportTable from "./ReportTable";
@@ -7,7 +7,11 @@ const PER_PAGE = 10;
 
 const ViewReport = () => {
     const [currentPage, setCurrentPage] = useState(1);
-    const { data: reports, isLoading } = useReportsListQuery();
+    const { data: reports, isLoading, refetch } = useReportsListQuery();
+
+    useEffect(() => {
+        refetch();
+    }, [refetch]);
 
     const reportList = reports?.data || [];
     const totalPages = Math.max(1, Math.ceil(reportList.length / PER_PAGE));
@@ -65,11 +69,10 @@ const ViewReport = () => {
                             <button
                                 key={page}
                                 onClick={() => setCurrentPage(page)}
-                                className={`flex h-8 w-8 items-center justify-center rounded border text-sm font-medium transition ${
-                                    page === currentPage
-                                        ? "border-[#497bc8] bg-[#497bc8] text-white"
-                                        : "border-[#9ecbff] bg-[#eaf8ff] text-[#1b365d] hover:bg-[#d0ecff]"
-                                }`}
+                                className={`flex h-8 w-8 items-center justify-center rounded border text-sm font-medium transition ${page === currentPage
+                                    ? "border-[#497bc8] bg-[#497bc8] text-white"
+                                    : "border-[#9ecbff] bg-[#eaf8ff] text-[#1b365d] hover:bg-[#d0ecff]"
+                                    }`}
                                 aria-label={`Page ${page}`}
                                 aria-current={page === currentPage ? "page" : undefined}
                             >
