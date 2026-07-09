@@ -115,19 +115,19 @@ export default function SurveyTable() {
                                 <tr key={row.id} className="border-b border-blue-100 hover:bg-blue-50 transition relative">
                                     <td className="px-4 py-3 whitespace-nowrap">{formatDate(row?.surveyDate || row?.updatedAt)}</td>
                                     {/* Base Readings */}
-                                    <td className="px-4 py-3 border-l border-blue-100">{row?.baseReading?.E?.toFixed(2)}</td>
-                                    <td className="px-4 py-3">{row?.baseReading?.N?.toFixed(2)}</td>
-                                    <td className="px-4 py-3">{row?.baseReading?.Z?.toFixed(2)}</td>
+                                    <td className="px-4 py-3 border-l border-blue-100">{row?.baseReading?.E?.toFixed(3)}</td>
+                                    <td className="px-4 py-3">{row?.baseReading?.N?.toFixed(3)}</td>
+                                    <td className="px-4 py-3">{row?.baseReading?.Z?.toFixed(3)}</td>
 
                                     {/* Survey Readings */}
-                                    <td className="px-4 py-3 border-l border-blue-100">{row?.surveyReading?.E.toFixed(2)}</td>
-                                    <td className="px-4 py-3">{row?.surveyReading?.N.toFixed(2)}</td>
-                                    <td className="px-4 py-3">{row?.surveyReading?.Z.toFixed(2)}</td>
+                                    <td className="px-4 py-3 border-l border-blue-100">{row?.surveyReading?.E.toFixed(3)}</td>
+                                    <td className="px-4 py-3">{row?.surveyReading?.N.toFixed(3)}</td>
+                                    <td className="px-4 py-3">{row?.surveyReading?.Z.toFixed(3)}</td>
 
                                     {/* Movement from Base (m) */}
-                                    <td className="px-4 py-3 border-l border-blue-100 bg-[#dcfce7] font-medium">{(row?.movementReading?.E.toFixed(2))}</td>
-                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.N?.toFixed(2))}</td>
-                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.Z?.toFixed(2))}</td>
+                                    <td className="px-4 py-3 border-l border-blue-100 bg-[#dcfce7] font-medium">{(row?.movementReading?.E.toFixed(3))}</td>
+                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.N?.toFixed(3))}</td>
+                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.Z?.toFixed(3))}</td>
 
                                     <td className="px-4 py-3 text-right relative">
                                         <button
