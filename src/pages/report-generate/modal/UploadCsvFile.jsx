@@ -10,7 +10,6 @@ const UploadModal = ({ setIsOpen }) => {
     const [fileName, setFileName] = useState('');
     const [surveyCSVUploaded, { isLoading }] = useSurveyCSVUploadedMutation();
     const { section } = useSelector((state => state?.section));
-    console.log(section);
     const { projectId, id } = section;
     const handleUploadButton = async () => {
         if (!date) {
@@ -51,18 +50,18 @@ const UploadModal = ({ setIsOpen }) => {
                     </h2>
                     <button
                         onClick={() => setIsOpen(false)}
-                        className="hover:text-white transition-colors"
+                        className="hover:text-white transition-colors cursor-pointer"
                     >
                         <X size={20} />
                     </button>
                 </div>
 
                 <div className="p-5 space-y-4">
-                    <p className="text-sm leading-relaxed">
+                    {/* <p className="text-sm leading-relaxed">
                         Upload readings exported from your device. Please follow the instructions below:
-                    </p>
+                    </p> */}
 
-                    <ol className="text-sm space-y-3 opacity-90">
+                    {/* <ol className="text-sm space-y-3 opacity-90">
                         <li>1. Download the Template and Example provided below to understand the required format.</li>
                         <li>2. For new projects: You must first set up the sections and targets using the left panel before uploading the CSV file.</li>
                         <li>3. Ensure that the target names in the CSV file exactly match those in the left panel.</li>
@@ -70,7 +69,7 @@ const UploadModal = ({ setIsOpen }) => {
                         <li>5. All readings should be in decimal format (e.g., 599.213).</li>
                         <li>6. Each target name must be unique to the project; you cannot use the same target name more than once.</li>
                         <li>7. Only CSV format is accepted (XLS files will not work).</li>
-                    </ol>
+                    </ol> */}
 
                     <div>
                         <label className="block text-slate-300 text-sm mb-1.5">

@@ -54,7 +54,7 @@ const MultipleReportTable = ({ isLoading, pagedData, projectName }) => {
                 >
                     {/* Col 1 — Project Name (col-span-4) */}
                     <div className="col-span-4 px-3 text-base font-normal text-[#102b50] truncate">
-                        {projectName} ({index + 1})
+                        {projectName} ({pagedData.length - index})
                     </div>
 
                     {/* Col 2 — Survey Date (col-span-2) */}

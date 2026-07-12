@@ -32,7 +32,6 @@ const ContactUs = () => {
             phone: data.phone,
             message: data.message
         }
-        console.table(payload);
         const res = await sendMessage(payload);
         if (res?.data?.success) {
             toast.success('Message send successfully!')

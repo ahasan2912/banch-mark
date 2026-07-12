@@ -52,7 +52,6 @@ const Target = ({ selectedProjectID, selectedSectionID, sectionInfo }) => {
             toast.error("Please select a target first!");
             return;
         }
-        console.log('asfgasdg');
         setTargetEditOpen(true);
     }
 

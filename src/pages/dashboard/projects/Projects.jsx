@@ -8,8 +8,6 @@ import ProjectsSkeleton from "../../../components/laoding-skeleton/ProjectsSkele
 
 const Projects = () => {
     const [search, setSearch] = useState("");
-    const [currentPage, setCurrentPage] = useState(1);
-
     const { data: projectData, isLoading } = useGetProjectDataQuery();
 
     if (isLoading) {
@@ -23,8 +21,6 @@ const Projects = () => {
         runningProjects,
         liveProjects,
     } = stats;
-
-    console.log(currentPage);
 
     return (
         <div className="min-h-screen px-6 py-6 text-white">
@@ -46,7 +42,6 @@ const Projects = () => {
                         className="w-full py-2.5 pl-10 pr-10 border border-[#4473BA] outline-none rounded-md text-[#90B5EE] bg-transparent"
                         onChange={(e) => {
                             setSearch(e.target.value);
-                            setCurrentPage(1);
                         }}
                     />
 
@@ -55,7 +50,6 @@ const Projects = () => {
                             type="button"
                             onClick={() => {
                                 setSearch("");
-                                setCurrentPage(1);
                             }}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
                         >

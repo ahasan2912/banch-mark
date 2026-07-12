@@ -16,6 +16,7 @@ const Success = () => {
     // /report-generation/view-report
     const handleReportPage = () => {
         navigate("/report-generation/report-list");
+        window.location.reload();
     }
 
     return (

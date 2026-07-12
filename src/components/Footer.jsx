@@ -8,7 +8,7 @@ import { images } from "../assets/image";
 const Footer = () => {
     useEffect(() => {
         AOS.init({
-            duration: 2000,
+            duration: 1000,
             easing: "ease-out-cubic",
             once: true,
             offset: 80,

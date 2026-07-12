@@ -21,7 +21,6 @@ const GuidanceHeader = () => {
     const handleSearchChange = (e) => {
         const value = e.target.value;
         setSearchQuery(value);
-        console.log("Searching for:", value);
     };
     return (
         <div className="sticky top-8 max-w-7xl mx-auto mt-14" data-aos="fade-down">

@@ -5,7 +5,6 @@ import { toast } from 'react-toastify';
 
 const SelectedProject = () => {
     const { projects } = useSelector(state => state?.project);
-    console.log(projects);
     const [paymentCreate, { isLoading }] = usePaymentCreateMutation();
 
     const total = (projects?.length || 0) * 120;
