@@ -1,35 +1,45 @@
 import { CheckCircle2 } from "lucide-react";
 
 const MonitoringStage = () => {
-    const steps = [
-        "Select project from live projects list.",
-        "Enter date of monitoring stage from panel on the right.",
-        "Click \"Submit Monitoring Stage\" in the panel on the right.",
-        "Download the Example and Template CSV files from the format panel for columns:",
-        "Set the Status and enter a Comment in the panel if required.",
-        "Ensure section names and target names exactly match the original names in the project.",
-        "Only CSV format accepted (.csv not .xls)."
-    ];
     return (
         <div className="bg-[#b2d1f0] flex px-6 py-4 mt-2 rounded-lg min-h-[74vh]">
-            <div className="max-w-2xl w-full">
+            <div className="max-w-2xl w-full text-[#1e293b]">
                 <h1 className="text-4xl font-bold text-[#1E3A8A] mb-6">
-                    Submit Monitoring Visit Data
+                    View Report
                 </h1>
                 <p className="text-lg text-gray-800 mb-8 leading-relaxed">
-                    Follow these steps to submit Monitoring Visit Data data using a CSV file.
-                    This guide will help ensure the monitoring data is formatted correctly
-                    and uploaded successfully.
+                    Follow the steps below to view a report. This guide will show you how to open and download the report PDF successfully.
                 </p>
                 <div className="space-y-4">
-                    {steps.map((step, index) => (
-                        <div key={index} className="flex items-start gap-4">
-                            <CheckCircle2 className="w-6 h-6 text-black stroke-[1.5]" strokeWidth={2} />
-                            <p className="text-lg text-gray-800">
-                                {step}
-                            </p>
-                        </div>
-                    ))}
+                    <div className="mt-1 shrink-0 text-[#1e293b] flex gap-2 text-lg">
+                        <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
+                        <span>
+                            After completing all the previous steps, click the <span className="font-bold">View Report</span> button.
+                        </span>
+                    </div>
+
+                    <div className="mt-1 shrink-0 text-[#1e293b] flex gap-2 text-lg">
+                        <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
+                        <span>
+                            All project reports will be listed here. Each project may contain one or more reports.
+                        </span>
+                    </div>
+
+                    <div className="mt-1 shrink-0 text-[#1e293b] flex gap-2 text-lg">
+                        <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
+                        <span>
+                            Click <span className="font-bold">Reports</span> to view two options:
+                            <span className="font-bold"> Latest Report</span> for the selected project or
+                            <span className="font-bold"> All Reports</span> for that project.
+                        </span>
+                    </div>
+
+                    <div className="flex gap-2">
+                        <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
+                        <p className="text-lg">
+                            Click the <span className="font-bold text-base">View</span> icon to open and view the selected report PDF.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
