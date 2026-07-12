@@ -21,11 +21,11 @@ const UploadBaseline = React.lazy(() => import("../pages/guidance/components/sub
 const MonitoringStage = React.lazy(() => import("../pages/guidance/components/subroute/MonitoringStage"));
 const GenereateReport = React.lazy(() => import("../pages/guidance/components/subroute/GenereateReport"));
 const AddSection = React.lazy(() => import("../pages/guidance/components/subroute/AddSection"));
-const AddTarget = React.lazy(() => import("../pages/guidance/components/subroute/AddTarget"));
+const AdditionalInfoGuidence = React.lazy(() => import("../pages/guidance/components/subroute/AdditionalInfoGuidence"));
 const SurveCSVFile = React.lazy(() => import("../pages/guidance/components/subroute/SurveCSVFile"));
 const AddSurve = React.lazy(() => import("../pages/guidance/components/subroute/AddSurve"));
-const EditProject = React.lazy(() => import("../pages/guidance/components/subroute/EditProject"));
-const DeleteSection = React.lazy(() => import("../pages/guidance/components/subroute/DeleteSection"));
+const ProjectReportRequest = React.lazy(() => import("../pages/guidance/components/subroute/ProjectReportRequest"));
+const AdDrawingGuidence = React.lazy(() => import("../pages/guidance/components/subroute/AdDrawingGuidence"));
 const ContactUs = React.lazy(() => import("../pages/footer/ContactUs"));
 const Privacy = React.lazy(() => import("../pages/footer/Privacy"));
 const TermCondition = React.lazy(() => import("../pages/footer/TermCondition"));
@@ -108,8 +108,8 @@ const router = createBrowserRouter([
                         element: <Suspense fallback={<LoadingSpiner />}><AddSection /></Suspense>
                     },
                     {
-                        path: "add-target",
-                        element: <Suspense fallback={<LoadingSpiner />}><AddTarget /></Suspense>
+                        path: "add-aditionalInfo",
+                        element: <Suspense fallback={<LoadingSpiner />}><AdditionalInfoGuidence /></Suspense>
                     },
                     {
                         path: "upload-survey-csv",
@@ -120,12 +120,12 @@ const router = createBrowserRouter([
                         element: <Suspense fallback={<LoadingSpiner />}><AddSurve /></Suspense>
                     },
                     {
-                        path: "edit-project",
-                        element: <Suspense fallback={<LoadingSpiner />}><EditProject /></Suspense>
+                        path: "report-request",
+                        element: <Suspense fallback={<LoadingSpiner />}><ProjectReportRequest /></Suspense>
                     },
                     {
-                        path: "delete-section",
-                        element: <Suspense fallback={<LoadingSpiner />}><DeleteSection /></Suspense>
+                        path: "add-drawing",
+                        element: <Suspense fallback={<LoadingSpiner />}><AdDrawingGuidence /></Suspense>
                     },
                 ]
             },

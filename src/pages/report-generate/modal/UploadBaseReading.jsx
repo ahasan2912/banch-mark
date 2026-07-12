@@ -92,7 +92,7 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
                     ) : (
                         <CirclePlus size={20} />
                     )}
-                    {isLoading ? "Uploading Csv..." : "BaseReading Csv"}
+                    {isLoading ? "Uploading BaseReading..." : "Upload BaseReading"}
                 </button>
             </div>
             {baseReadingCsvFile && (

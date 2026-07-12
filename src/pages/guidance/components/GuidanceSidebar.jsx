@@ -26,47 +26,34 @@ const GuidanceSidebar = () => {
                 <NavLink to="registration" className={getLinkStyles}>
                     Registration
                 </NavLink>
-
                 <NavLink to="project-creation" className={getLinkStyles}>
                     Project Creation
-                </NavLink>
-
-                <NavLink to="upload-baseline" className={getLinkStyles}>
-                    Upload Baseline Data
-                </NavLink>
-
-                <NavLink to="monitoring-stages" className={getLinkStyles}>
-                    Submit Monitoring Visit Data
-                </NavLink>
-
-                <NavLink to="generate-reports" className={getLinkStyles}>
-                    Generate Reports
                 </NavLink>
 
                 <NavLink to="add-section" className={getLinkStyles}>
                     Add a Section
                 </NavLink>
 
-                <NavLink to="add-target" className={getLinkStyles}>
-                    Add a Target
+                <NavLink to="upload-baseline" className={getLinkStyles}>
+                    Add BaseReading
                 </NavLink>
 
                 <NavLink to="upload-survey-csv" className={getLinkStyles}>
-                    Upload Survey CSV File
+                    Add Survey
                 </NavLink>
 
-                <NavLink to="add-survey" className={getLinkStyles}>
-                    Add new visit Data
+                <NavLink to="add-aditionalInfo" className={getLinkStyles}>
+                   Add Additional Info
                 </NavLink>
-
-                <NavLink to="edit-project" className={getLinkStyles}>
-                    Edit a Project
+                <NavLink to="add-drawing" className={getLinkStyles}>
+                    Upload Drawings
                 </NavLink>
-
-                <NavLink to="delete-section" className={getLinkStyles}>
-                    Delete a Section
+                <NavLink to="report-request" className={getLinkStyles}>
+                    New Request Report
                 </NavLink>
-
+                <NavLink to="monitoring-stages" className={getLinkStyles}>
+                    View Report
+                </NavLink>
             </nav>
         </div>
     );

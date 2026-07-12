@@ -1,6 +1,6 @@
 import { CheckCircle2 } from "lucide-react";
 
-const EditProject = () => {
+const ProjectReportRequest = () => {
     const steps = [
         "Go to the projects list.",
         "Find the project you want to edit and click on \"Edit\" next to the project name.",
@@ -12,10 +12,10 @@ const EditProject = () => {
             <div className="w-full max-w-4xl">
                 <header className="mb-8">
                     <h1 className="text-4xl font-bold text-[#1E3A8A] mb-6">
-                        Edit a Project
+                        New Report Request
                     </h1>
                     <p className="text-lg text-gray-800 leading-relaxed">
-                        Follow these steps to edit an existing project in the system. This guide will demonstrate how to efficiently update project details.
+                        Follow these steps to New Report Request of project in the system. This guide will demonstrate how to efficiently New Report Request.
                     </p>
                 </header>
 
@@ -38,4 +38,4 @@ const EditProject = () => {
     );
 };
 
-export default EditProject;
+export default ProjectReportRequest;

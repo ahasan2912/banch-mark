@@ -54,7 +54,7 @@ const CreateSectionModal = ({ setIsModalOpen, projectId }) => {
                 ref={modalRef}
                 className="w-full max-w-lg bg-[#162a4d] rounded-lg shadow-xl overflow-hidden text-white border border-gray-700 animate-fadeIn">
                 <div className="flex justify-between items-center p-4 border-b border-gray-700">
-                    <h2 className="text-xl font-semibold">Section Add Form</h2>
+                    <h2 className="text-xl font-semibold">Section Add Modal</h2>
                     <button
                         onClick={() => setIsModalOpen(false)}
                         className="text-gray-400 hover:text-white transition"

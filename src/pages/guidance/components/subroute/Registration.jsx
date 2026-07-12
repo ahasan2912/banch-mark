@@ -13,11 +13,11 @@ const Registration = () => {
                     the necessary steps to create an account.
                 </p>
                 <div className="space-y-6">
-                    <div className="flex gap-4">
+                    <div className="flex gap-2">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <p className="text-lg">Click <span className="font-bold text-base">"Sign up"</span> for an account".</p>
                     </div>
-                    <div className="flex gap-4">
+                    <div className="flex gap-2">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <div>
                             <p className="text-lg mb-4">
@@ -39,12 +39,12 @@ const Registration = () => {
                         </div>
                     </div>
 
-                    <div className="flex gap-4">
+                    <div className="flex gap-2">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <p className="text-lg">Click <span className="font-bold text-base">"Add Company"</span> to provide company information.</p>
                     </div>
 
-                    <div className="flex gap-4">
+                    <div className="flex gap-2">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <div>
                             <p className="text-lg mb-4">
@@ -53,12 +53,12 @@ const Registration = () => {
                         </div>
                     </div>
 
-                    <div className="flex gap-4 -mt-3">
+                    <div className="flex gap-2 -mt-3">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <p className="text-lg">Click the <span className="font-bold text-base">"Submit"</span> button add to company information.</p>
                     </div>
 
-                    <div className="flex gap-4">
+                    <div className="flex gap-2">
                         <CheckCircle2 className="w-6 h-6 mt-1 shrink-0" />
                         <p className="text-lg">Click the <span className="font-bold text-base">"Sign up"</span> button to create your account.</p>
                     </div>
