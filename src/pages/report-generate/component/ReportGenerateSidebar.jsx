@@ -10,23 +10,27 @@ const ReportGenerateSidebar = () => {
     return (
         <div className="flex min-h-fit">
             <nav className="w-full rounded-xl border border-slate-800 shadow-2xl h-fit mt-3">
-                <div className="bg-[#112240] p-4 rounded-lg mb-4 flex flex-col gap-1">
+                <div className="bg-[#112240] p-4 rounded-lg mb-2 flex flex-col gap-1">
                     <NavLink to="view-servey" className={getLinkStyles}>
                         Add Surveys
                     </NavLink>
                     <NavLink to="additional-info" className={getLinkStyles}>
-                       Additional Info
+                        Additional Info
                     </NavLink>
 
                     <NavLink to="upload-drawings" className={getLinkStyles}>
                         Upload Drawings
                     </NavLink>
-                </div>
-                <div className="bg-[#112240] p-4 rounded-lg mb-4 flex flex-col gap-1">
                     <NavLink to="report-list" className={getLinkStyles}>
                         View Report
                     </NavLink>
+                    {/* <NavLink to="request-report" className="block w-full px-4 py-2.5 rounded-md font-semibold text-base transition-all duration-200 mb-2 cursor-pointer">Request New Reports</NavLink> */}
                 </div>
+                {/* <div className="bg-[#112240] p-4 rounded-lg mb-4 flex flex-col gap-1">
+                    <NavLink to="report-list" className={getLinkStyles}>
+                        View Report
+                    </NavLink>
+                </div> */}
                 <div className="bg-[#4473BA] hover:bg-[#5e91df] rounded-md text-white cursor-pointer">
                     <NavLink to="request-report" className="block w-full px-4 py-2.5 rounded-md font-semibold text-base transition-all duration-200 mb-2 cursor-pointer">Request New Reports</NavLink>
                 </div>

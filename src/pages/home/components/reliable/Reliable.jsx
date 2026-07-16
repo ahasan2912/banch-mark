@@ -3,6 +3,7 @@ import "aos/dist/aos.css";
 import { useEffect } from 'react';
 import HeadingBorder from '../../../../components/shared/HeadingBorder';
 import { images } from '../../../../assets/image';
+import { Link } from "react-router-dom";
 
 const Reliable = () => {
     useEffect(() => {
@@ -60,17 +61,17 @@ const Reliable = () => {
                 ))}
             </div>
             <div data-aos="fade-up" data-aos-delay="200" className="mt-10 sm:mt-36 flex flex-col sm:flex-row gap-4 sm:justify-center">
-                <button className="bg-[#1A3155]/80 text-white backdrop-blur-md 
+                <Link to='/report-generation' className="bg-[#1A3155]/80 text-white backdrop-blur-md 
                             px-6 py-3 rounded-md font-semibold 
                             border border-white/20 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                     Start Monitoring
-                </button>
-                <button className="bg-[#B7D8FF]/90 text-[#1A3155] 
+                </Link>
+                <Link to='/contact-us' className="bg-[#B7D8FF]/90 text-[#1A3155] 
                             px-6 py-3 rounded-md font-bold 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                     Contact Us
-                </button>
+                </Link>
             </div>
         </div>
     );
