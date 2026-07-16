@@ -80,7 +80,18 @@ export const projectApi = apiSlice.injectEndpoints({
                 "Projects",
                 { type: "Project", id: arg.projectId }
             ]
-        })
+        }),
+        addLogoUploadFile: builder.mutation({
+            query: ({ data, projectId }) => ({
+                url: `/projects/${projectId}/logo/upload`,
+                headers: {
+                    "Content-Type": "application/formdata"
+                },
+                method: "POST",
+                body: data,
+                credentials: "include",
+            }),
+        }),
     }),
 });
 
@@ -91,7 +102,8 @@ export const {
     useEditSingleProjectMutation,
     useDeleteSingleProjectMutation,
     useAddAditionalInfoMutation,
-    useAddDrawingsUploadFileMutation
+    useAddDrawingsUploadFileMutation,
+    useAddLogoUploadFileMutation
 } = projectApi;
 
 
