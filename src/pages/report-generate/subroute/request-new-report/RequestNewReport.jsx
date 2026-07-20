@@ -15,7 +15,9 @@ const RequestNewReport = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    const { data: projects, isLoading } = useAllProjectsListQuery();
+    const { data: projects, isLoading } = useAllProjectsListQuery(undefined, {
+        refetchOnMountOrArgChange: true,
+    });
     const projectList = projects?.data?.data || [];
 
     const totalPages = Math.max(1, Math.ceil(projectList.length / PER_PAGE));

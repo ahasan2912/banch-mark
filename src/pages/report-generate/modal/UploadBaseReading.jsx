@@ -69,22 +69,21 @@ const UploadBaseReading = ({ selectedSectionID, selectedProjectID }) => {
                     BaseReading
                 </button> */}
 
-                <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all  opacity-60  hover:bg-[#294b88] flex items-center gap-2 text-sm font-semibold`}>
+                <label className={`rounded-md bg-[#2f4672] px-3 py-3 text-white shadow-sm transition-all  opacity-60  hover:bg-[#294b88] flex items-center gap-2 text-sm font-semibold cursor-pointer`}>
                     <FileText size={20} />
                     Choose File
                     <input
                         ref={baseReadingCsvInputRef}
                         type="file"
                         accept=".csv"
-                        className="hidden"
+                        className="hidden cursor-pointer"
                         // disabled={target === null}
                         onChange={handleBaseReadingCsvChange}
                     />
                 </label>
 
                 <button
-                    // disabled={target === null || !baseReadingCsvFile || isLoading}
-                    disabled={isLoading}
+                    disabled={!baseReadingCsvFile || isLoading}
                     onClick={handleBaseReadingCsvUpload}
                     className="bg-[#22c55e] hover:bg-[#16a34a] disabled:bg-slate-500 disabled:text-slate-300 text-white px-3 py-3 rounded-md flex items-center transition-all shadow-sm text-sm font-semibold gap-1 cursor-pointer disabled:cursor-not-allowed disabled:shadow-none">
                     {isLoading ? (

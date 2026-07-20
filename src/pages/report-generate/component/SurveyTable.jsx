@@ -78,7 +78,7 @@ export default function SurveyTable() {
 
     return (
         <div className="pt-5 text-slate-300 w-full">
-            <div className="max-w-7xl mx-auto">
+            <div className="max-w-227.5 mx-auto w-full">
                 <div className="overflow-x-auto rounded-lg border-4 border-[#E9F6FF] shadow-2xl">
                     <table className="w-full text-left border-collapse overflow-x-auto">
                         <thead className="bg-[#1e2f56] text-sm uppercase tracking-wider text-slate-300">
@@ -97,39 +97,39 @@ export default function SurveyTable() {
                                 </th>
                             </tr>
                             <tr className="bg-[#162444] text-slate-400">
-                                <th className="px-4 py-2 font-normal lowercase">dd/mm/yy</th>
-                                <th className="px-4 py-2 border-l border-slate-700">E</th>
-                                <th className="px-4 py-2">N</th>
-                                <th className="px-4 py-2">Z</th>
-                                <th className="px-4 py-2 border-l border-slate-700">E</th>
-                                <th className="px-4 py-2">N</th>
-                                <th className="px-4 py-2">Z</th>
-                                <th className="px-4 py-2 border-l border-slate-700">E</th>
-                                <th className="px-4 py-2">N</th>
-                                <th className="px-4 py-2">Z</th>
-                                <th className="px-4 py-2"></th>
+                                <th className="px-2 py-2 font-normal lowercase">dd/mm/yy</th>
+                                <th className="px-2 py-2 border-l border-slate-700">E</th>
+                                <th className="px-2 py-2">N</th>
+                                <th className="px-2 py-2">Z</th>
+                                <th className="px-2 py-2 border-l border-slate-700">E</th>
+                                <th className="px-2 py-2">N</th>
+                                <th className="px-2 py-2">Z</th>
+                                <th className="px-2 py-2 border-l border-slate-700">E</th>
+                                <th className="px-2 py-2">N</th>
+                                <th className="px-2 py-2">Z</th>
+                                <th className="px-2 py-2"></th>
                             </tr>
                         </thead>
                         <tbody className="bg-[#eef8ff] text-slate-800 text-base">
                             {surveys?.data?.surveys?.map((row) => (
                                 <tr key={row.id} className="border-b border-blue-100 hover:bg-blue-50 transition relative">
-                                    <td className="px-4 py-3 whitespace-nowrap">{formatDate(row?.surveyDate || row?.updatedAt)}</td>
+                                    <td className="px-2 py-3 whitespace-nowrap">{formatDate(row?.surveyDate || row?.updatedAt)}</td>
                                     {/* Base Readings */}
-                                    <td className="px-4 py-3 border-l border-blue-100">{row?.baseReading?.E?.toFixed(3)}</td>
-                                    <td className="px-4 py-3">{row?.baseReading?.N?.toFixed(3)}</td>
-                                    <td className="px-4 py-3">{row?.baseReading?.Z?.toFixed(3)}</td>
+                                    <td className="px-2 py-3 border-l border-blue-100">{row?.baseReading?.E?.toFixed(3)}</td>
+                                    <td className="px-2 py-3">{row?.baseReading?.N?.toFixed(3)}</td>
+                                    <td className="px-2 py-3">{row?.baseReading?.Z?.toFixed(3)}</td>
 
                                     {/* Survey Readings */}
-                                    <td className="px-4 py-3 border-l border-blue-100">{row?.surveyReading?.E.toFixed(3)}</td>
-                                    <td className="px-4 py-3">{row?.surveyReading?.N.toFixed(3)}</td>
-                                    <td className="px-4 py-3">{row?.surveyReading?.Z.toFixed(3)}</td>
+                                    <td className="px-2 py-3 border-l border-blue-100">{row?.surveyReading?.E.toFixed(3)}</td>
+                                    <td className="px-2 py-3">{row?.surveyReading?.N.toFixed(3)}</td>
+                                    <td className="px-2 py-3">{row?.surveyReading?.Z.toFixed(3)}</td>
 
                                     {/* Movement from Base (m) */}
-                                    <td className="px-4 py-3 border-l border-blue-100 bg-[#dcfce7] font-medium">{(row?.movementReading?.E.toFixed(3))}</td>
-                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.N?.toFixed(3))}</td>
-                                    <td className="px-4 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.Z?.toFixed(3))}</td>
+                                    <td className="px-2 py-3 border-l border-blue-100 bg-[#dcfce7] font-medium">{(row?.movementReading?.E.toFixed(3))}</td>
+                                    <td className="px-2 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.N?.toFixed(3))}</td>
+                                    <td className="px-2 py-3 bg-[#dcfce7] font-medium">{(row?.movementReading?.Z?.toFixed(3))}</td>
 
-                                    <td className="px-4 py-3 text-right relative">
+                                    <td className="px-2 py-3 text-right relative">
                                         <button
                                             type="button"
                                             onClick={() => handlePopUp(row.id)}
@@ -166,7 +166,6 @@ export default function SurveyTable() {
                                             </div>
                                         )}
                                     </td>
-                                    
                                 </tr>
                             ))}
                         </tbody>

@@ -26,8 +26,8 @@ const ViewSurvey = () => {
                     <div
                         onClick={!target ? undefined : handleAddSurvey}
                         className={`px-3 py-3 rounded-md flex items-center gap-2 transition-all shadow-sm w-fit text-white ${!target
-                                ? "bg-gray-400 cursor-not-allowed opacity-60"
-                                : "bg-[#22c55e] hover:bg-[#16a34a] cursor-pointer"
+                            ? "bg-gray-400 cursor-not-allowed opacity-60"
+                            : "bg-[#22c55e] hover:bg-[#16a34a] cursor-pointer"
                             }`}
                     >
                         <FileText />
