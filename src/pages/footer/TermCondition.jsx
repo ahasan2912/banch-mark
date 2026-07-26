@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import HeadingTitle from "../../components/shared/HeadingTitle";
+import { Link } from "react-router-dom";
 
 const TermCondition = () => {
     useEffect(() => {
@@ -26,9 +27,32 @@ const TermCondition = () => {
                         <p>Your use of the Platform is governed by our Privacy Policy, which explains how we collect, use, and protect your personal and project data. By using the Platform, you consent to the data practices described in the Privacy Policy.Certain features of the Platform may require payment. The applicable fees for these features will be clearly indicated at the time of purchase. Payments can be made through PayPal, credit card, or other specified methods, and by submitting payment, you authorize us to charge your selected payment method.All content and functionality of the Platform, including software, text, graphics, logos, and other materials, are owned by [Your Company Name] and are protected by intellectual property laws. You retain ownership of any data you upload to the Platform, but by using the Platform, you grant us a license to process and store that data as needed to provide the services.</p>
                         <p>We reserve the right to suspend or terminate your access to the Platform if you violate these Terms or if we believe your actions pose a risk to the security or integrity of the Platform. You may terminate your account at any time by contacting us. The Platform is provided "as is," without any warranties of any kind, either express or implied. We do not guarantee that the Platform will meet your requirements or that the services will be uninterrupted, error-free, or free of viruses. In no event shall [Your Company Name] be liable for any indirect, incidental, or consequential damages arising out of your use of the Platform.
                             You agree to indemnify and hold [Your Company Name] harmless from any claims, damages, or expenses arising from your use of the Platform or violation of these Terms.</p>
-                            <p>We reserve the right to suspend or terminate your access to the Platform if you violate these Terms or if we believe your actions pose a risk to the security or integrity of the Platform. You may terminate your account at any time by contacting us.The Platform is provided "as is," without any warranties of any kind, either express or implied. We do not guarantee that the Platform will meet your requirements or that the services will be uninterrupted, error-free, or free of viruses. In no event shall [Your Company Name] be liable for any indirect, incidental, or consequential damages arising out of your use of the Platform. You agree to indemnify and hold [Your Company Name] harmless from any claims, damages, or expenses arising from your use of the Platform or violation of these Terms.</p>
-                <p>These Terms will be governed by and construed in accordance with the laws of the jurisdiction in which [Your Company Name] is based. Any disputes related to these Terms shall be resolved in the competent courts of that jurisdiction.We may update these Terms from time to time. When we make significant changes, we will post the updated Terms on this page, and you will be notified if necessary. Please check this page periodically for any updates to ensure that you remain aware of any changes.</p>
+                        <p>We reserve the right to suspend or terminate your access to the Platform if you violate these Terms or if we believe your actions pose a risk to the security or integrity of the Platform. You may terminate your account at any time by contacting us.The Platform is provided "as is," without any warranties of any kind, either express or implied. We do not guarantee that the Platform will meet your requirements or that the services will be uninterrupted, error-free, or free of viruses. In no event shall [Your Company Name] be liable for any indirect, incidental, or consequential damages arising out of your use of the Platform. You agree to indemnify and hold [Your Company Name] harmless from any claims, damages, or expenses arising from your use of the Platform or violation of these Terms.</p>
+                        <p>These Terms will be governed by and construed in accordance with the laws of the jurisdiction in which [Your Company Name] is based. Any disputes related to these Terms shall be resolved in the competent courts of that jurisdiction.We may update these Terms from time to time. When we make significant changes, we will post the updated Terms on this page, and you will be notified if necessary. Please check this page periodically for any updates to ensure that you remain aware of any changes.</p>
+                        <h1 className="font-bold text-lg">Limitation of Liability: Monitoring Report Accuracy</h1>
+                        <p className="font-bold">A. No Guarantee of Error-Free Reports</p>
+                        <ul className="list-disc list-inside pl-3 -mt-3">
+                            <li>Reports are provided on an "as-is" and "as-available" basis.</li>
+                            <li>
+                                Benchmark SES strives for accuracy but does not guarantee that reports,
+                                data, or analytics will always be complete, accurate, or up to date.
+                            </li>
+                        </ul>
+                        <p className="font-bold">B. Exclusion of Financial Liability</p>
+                        <ul className="list-disc list-inside pl-3 -mt-3">
+                            <li>Direct or indirect financial losses</li>
+                            <li>Operational costs</li>
+                            <li>Downtime</li>
+                            <li>Administrative expenses</li>
+                            <li>Third-party claims</li>
+                        </ul>
+                        <p className="font-bold">C. Client Responsibility</p>
+                        <ul className="list-disc list-inside pl-3 -mt-3">
+                            <li>Clients are responsible for independently verifying all critical data, calculations, and operational metrics before making financial, operational, or business decisions.</li>
+                        </ul>
                     </div>
+                    <br />
+                    <p className="text-lg">If you need any support, please contact us at <Link className="text-[#6994D4]">contact@benchmarkses.com</Link> or call 07950 955727.</p>
                 </div>
             </div>
         </div>

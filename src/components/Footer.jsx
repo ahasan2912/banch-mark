@@ -64,11 +64,11 @@ const Footer = () => {
                             <div className="space-y-3 text-[#CBD5E1]">
                                 <div className="flex items-center gap-2">
                                     <Mail size={18} />
-                                    <p>robartson@gmail.com</p>
+                                    <p>contact@benchmarkses.com</p>
                                 </div>
                                 <div className="flex items-center gap-2">
                                     <Phone size={18} />
-                                    <p>+1-234-567-8901</p>
+                                    <p>07950 955727</p>
                                 </div>
                             </div>
                         </div>
