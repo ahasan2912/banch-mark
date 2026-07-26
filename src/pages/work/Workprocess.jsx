@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import HeadingTitle from "../../components/shared/HeadingTitle";
 import StepCard from "../home/components/work/StepCard";
 import { steps } from "../lib/data";
+import { Link } from "react-router-dom";
 
 const Workprocess = () => {
     useEffect(() => {
@@ -48,17 +49,17 @@ const Workprocess = () => {
                     </div>
                 </div>
                 <div className="py-10 lg:pt-16 flex flex-col sm:flex-row gap-4 sm:justify-center" data-aos="fade-up" data-aos-delay="180">
-                    <button className="bg-[#1A3155]/80 text-white backdrop-blur-md 
+                    <Link to='/report-generation' className="bg-[#1A3155]/80 text-white backdrop-blur-md 
                             px-6 py-3 rounded-md font-semibold 
                             border border-white/20 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                         Start Monitoring
-                    </button>
-                    <button className="bg-[#B7D8FF]/90 text-[#1A3155] 
+                    </Link>
+                    <Link to='/contact-us' className="bg-[#B7D8FF]/90 text-[#1A3155] 
                             px-6 py-3 rounded-md font-bold 
                             hover:scale-105 transition-all duration-300 cursor-pointer">
                         Contact Us
-                    </button>
+                    </Link>
                 </div>
             </div>
         </div>

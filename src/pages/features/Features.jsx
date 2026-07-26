@@ -95,7 +95,7 @@ const Features = () => {
                         />
                     </div>
                     <div className="py-10 lg:pt-16 flex flex-col sm:flex-row gap-4 sm:justify-center" data-aos="fade-up" data-aos-delay="120">
-                        <Link to='' className="bg-[#1A3155]/80 text-white backdrop-blur-md 
+                        <Link to='/report-generation' className="bg-[#1A3155]/80 text-white backdrop-blur-md 
                             px-6 py-3 rounded-md font-semibold 
                             border border-white/20 
                             hover:scale-105 transition-all duration-300 cursor-pointer">

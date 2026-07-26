@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import HeadingTitle from "../../components/shared/HeadingTitle";
+import { Link } from "react-router-dom";
 
 const Privacy = () => {
     useEffect(() => {
@@ -92,7 +93,6 @@ const Privacy = () => {
                         <li>Delete: Request deletion of your data.</li>
                         <li>Opt-Out: Opt-out of marketing emails or other uses of your data.</li>
                     </ul>
-                    <p>Contact us at [Insert Contact Information] to exercise your rights.</p>
                 </section>
                 <section className="mb-8">
                     <h2 className="text-[#CBD5E1] font-bold text-lg mb-4">8. Changes to This Policy</h2>
@@ -103,10 +103,8 @@ const Privacy = () => {
                     <h2 className="text-[#CBD5E1] font-bold text-lg mb-4">9. Contact Us</h2>
                     <p className="mb-4">For any questions or concerns about this Privacy Policy, please reach out to us at:</p>
                     <div className="space-y-1 text-base">
-                        <p className="font-semibold text-[#CBD5E1]">Benchmark Site Engineering Ltd.</p>
-                        <p>Email: example123@gmail.com</p>
-                        <p>Phone: 123456789</p>
-                        <p>Address: London, United Kingdom</p>
+                        <p><span className="font-bold">Email:</span> <Link className="text-[#6994D4] text-lg">contact@benchmarkses.com</Link></p>
+                        <p><span className="font-bold">Phone:</span> 07950 955727</p>
                     </div>
                 </section>
             </div>

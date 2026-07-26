@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import HeadingTitle from "../../components/shared/HeadingTitle";
+import { Link } from "react-router-dom";
 
 const HelpSupport = () => {
     useEffect(() => {
@@ -25,14 +26,14 @@ const HelpSupport = () => {
                             <li className="flex gap-2">
                                 <span className="text-[#CBD5E1]">•</span>
                                 <p className="leading-relaxed">
-                                    <strong className="text-[#CBD5E1] font-bold">Email Support:</strong> For detailed inquiries, troubleshooting, or assistance with specific platform features, email us at <span className="text-[#CBD5E1] font-medium cursor-pointer hover:underline">example123@gmail.com</span>. We typically respond within 24-48 hours.
+                                    <strong className="text-[#CBD5E1] font-bold">Email Support:</strong> For detailed inquiries, troubleshooting, or assistance with specific platform features, email us at <span className="text-[#CBD5E1] font-medium cursor-pointer hover:underline"><Link className="text-[#6994D4]">contact@benchmarkses.com</Link></span>. We typically respond within 24-48 hours.
                                 </p>
                             </li>
 
                             <li className="flex gap-2">
                                 <span className="text-[#CBD5E1]">•</span>
                                 <p className="leading-relaxed">
-                                    <strong className="text-[#CBD5E1] font-bold">Phone Support:</strong> If you prefer to speak directly with a support representative, call us at <span className="text-[#CBD5E1] font-medium">+123 123 1223</span> during our support hours of 8:00 AM to 6:00 PM. We are happy to assist you in resolving any issues or providing guidance on using the platform.
+                                    <strong className="text-[#CBD5E1] font-bold">Phone Support:</strong> If you prefer to speak directly with a support representative, call us at <span className="text-[#CBD5E1] font-medium">07950 955727</span> during our support hours of 8:00 AM to 6:00 PM. We are happy to assist you in resolving any issues or providing guidance on using the platform.
                                 </p>
                             </li>
                         </ul>

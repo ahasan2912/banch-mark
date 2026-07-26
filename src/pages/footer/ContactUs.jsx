@@ -157,7 +157,7 @@ const ContactUs = () => {
                                     <Mail size={24} />
                                 </div>
                                 <div>
-                                    <p className="font-medium">info@yourcompany.com</p>
+                                    <p className="font-medium">contact@benchmarkses.com</p>
                                     <p className="text-sm text-gray-500">Info & support</p>
                                 </div>
                             </div>
@@ -171,7 +171,7 @@ const ContactUs = () => {
                                     <Phone size={24} />
                                 </div>
                                 <div>
-                                    <p className="font-medium">+1 (800) 765-4321</p>
+                                    <p className="font-medium">07950 955727</p>
                                 </div>
                             </div>
 
